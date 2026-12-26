@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { randomBytes } from 'crypto';
-import { examEligible, panelProblems } from './problems';
+import { panelProblems, publicResults } from './problems';
 import { judgePractice, judgeSubmission, judgeCustom } from './judge';
 import { DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_MEMORY_LIMIT_MB, defaultTimeLimit, runCustomInput } from './runner';
 import { Language } from './types';
@@ -85,7 +85,7 @@ export class ProblemPanel {
       this.pausePractice();
       const timers: Record<string, PracticeTimer> = {};
       const drafts: Record<string, string> = {};
-      const available = this.exam?.view ? panelProblems.filter(examEligible) : panelProblems;
+      const available = this.exam?.view ? this.exam.problems : panelProblems;
       for (const problem of available) {
         if (!this.exam?.view) {
           const timer = this.workspaceState.get<PracticeTimer>('judgeforge.timer.' + problem.id);
@@ -117,7 +117,8 @@ export class ProblemPanel {
       if (!this.disposed && this.panel.active) this.panelWaiter?.(true);
       return;
     }
-    const problem = panelProblems.find((item) => item.id === message.problemId);
+    const available = this.exam?.view ? this.exam.problems : panelProblems;
+    const problem = available.find(item => item.id === message.problemId);
     if (message.type === 'practiceTimer') {
       if (!problem || this.disposed || this.exam?.view || !message.timer || typeof message.timer !== 'object') return;
       const { mode, elapsedMs, anchorTimestamp } = message.timer as PracticeTimer;
@@ -174,12 +175,8 @@ export class ProblemPanel {
       }
       if (!this.disposed && !controller.signal.aborted &&
           (!this.exam?.view || this.exam.view.phase === 'active')) {
-        if (this.exam?.view && result && typeof result === 'object' && 'results' in result) {
-          const judged = result as import('./types').JudgeResult;
-          judged.results = judged.results.map((test) => test.isHidden
-            ? { index: test.index, isHidden: true, verdict: test.verdict, timeMs: test.timeMs,
-                weight: test.weight, earnedWeight: test.earnedWeight }
-            : test);
+        if (result && typeof result === 'object' && 'results' in result) {
+          result = publicResults(result as import('./types').JudgeResult);
         }
         const label = submissionLabel(message.type, problem.sampleOnly);
         await this.panel.webview.postMessage({ type: 'result', result, label, solvedId });
@@ -191,6 +188,14 @@ export class ProblemPanel {
 
   get examFinished(): boolean {
     return this.exam?.view?.phase === 'finished';
+  }
+
+  refreshProblems(): void {
+    if (!this.initialized || this.exam?.view) return;
+    this.activeRun?.abort();
+    this.pausePractice();
+    this.initialized = false;
+    this.panel.webview.html = getHtml(this.panel.webview);
   }
 
   refreshExam(): void {

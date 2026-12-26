@@ -17,8 +17,12 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/generate-problems.py --check
       - run: npm ci
       - run: npm run compile
       - run: >-
           node --test --test-skip-pattern="cleans up child process tree|gracefully handles C/C[+][+]"
-          out/test/exam.test.js out/test/judge.test.js out/test/panel.test.js out/test/strict-judge.test.js
+          out/test/exam.test.js out/test/judge.test.js out/test/panel.test.js out/test/strict-judge.test.js out/test/problems.test.js

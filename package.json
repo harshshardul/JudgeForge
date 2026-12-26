@@ -23,6 +23,14 @@
     "configuration": {
       "title": "JudgeForge",
       "properties": {
+        "judgeforge.problemPackPath": {
+          "type": "string", "default": "", "scope": "window",
+          "description": "Absolute or workspace-relative path to a JSON problem pack."
+        },
+        "judgeforge.problemPackOverlayPath": {
+          "type": "string", "default": "", "scope": "window",
+          "description": "Optional JSON overlay for the custom pack."
+        },
         "judgeforge.examDurationMinutes": {
           "type": "integer",
           "minimum": 1,
@@ -34,6 +42,8 @@
       }
     },
     "commands": [
+      { "command": "judgeforge.loadProblemPack", "title": "JudgeForge: Load Problem Pack" },
+      { "command": "judgeforge.clearProblemPack", "title": "JudgeForge: Reset to Built-in Problems" },
       { "command": "judgeforge.startExam", "title": "JudgeForge: Start or Resume Exam" },
       { "command": "judgeforge.finishExam", "title": "JudgeForge: Finish Exam" },
       {

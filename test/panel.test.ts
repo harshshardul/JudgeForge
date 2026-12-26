@@ -13,6 +13,10 @@ function host() {
   let created = 0;
   let revealed = 0;
   const vscode = {
+    workspace: {
+      getConfiguration: () => ({ get: (_key: string, fallback: string) => fallback }),
+      onDidChangeConfiguration: () => ({ dispose() {} }),
+    },
     ViewColumn: { One: 1 },
     commands: { registerCommand(id: string, command: () => void) {
       if (id === 'judgeforge.openPractice') open = command;

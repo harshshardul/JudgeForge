@@ -29,6 +29,7 @@ interface Session {
 
 export class Exam {
   private session?: Session;
+  private roster = panelProblems.filter(examEligible);
   private timer?: NodeJS.Timeout;
   private focus?: vscode.Disposable;
   private controller = new AbortController();
@@ -56,6 +57,7 @@ export class Exam {
   }
 
   get answers() { return this.session?.answers; }
+  get problems() { return this.roster; }
 
   start(showPanel?: (fresh: boolean) => Promise<boolean>): Promise<void> {
     if (this.starting) return this.starting;
@@ -65,7 +67,10 @@ export class Exam {
   }
 
   private async startFromCommand(fresh: boolean, showPanel?: (fresh: boolean) => Promise<boolean>): Promise<void> {
-    if (fresh) await this.begin();
+    if (fresh) {
+      this.roster = panelProblems.filter(examEligible);
+      await this.begin();
+    }
     try {
       await this.resume();
       if (showPanel && !await showPanel(fresh)) return;
@@ -179,7 +184,7 @@ export class Exam {
       await this.finish();
       return false;
     }
-    if (!panelProblems.some(problem => problem.id === id && examEligible(problem))) return false;
+    if (!this.roster.some(problem => problem.id === id)) return false;
     s.answers[id] = { language, code };
     await this.save();
     return s.phase === 'active';
@@ -202,7 +207,7 @@ export class Exam {
 
   private async submit(s: Session): Promise<void> {
     await this.save();
-    for (const problem of panelProblems.filter(examEligible)) {
+    for (const problem of this.roster) {
       if (this.disposed) return;
       if (s.results[problem.id]) continue;
       const answer = s.answers[problem.id];
