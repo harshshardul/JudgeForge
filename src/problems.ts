@@ -108,15 +108,15 @@ function parseProblem(value: unknown, overlay: Entry, source: string): Problem {
     difficulty: entry.difficulty as string | undefined, constraints: entry.constraints as string | undefined,
     explanation: entry.explanation as string | undefined,
   };
-  if ('hiddenTests' in entry) validateTests(entry.hiddenTests, 'hiddenTests');
+  if ('hiddenTests' in entry) {
+    validateTests(entry.hiddenTests, 'hiddenTests');
+    if (entry.sampleOnly && source !== 'local') throw new Error('sampleOnly conflicts with hiddenTests');
+  }
   let problem = mergeOverlay(base, entry);
   if (Object.hasOwn(overlay, id)) {
     const extra = object(overlay[id], 'overlay');
     if ('hiddenTests' in extra) validateTests(extra.hiddenTests, 'overlay.hiddenTests');
     problem = mergeOverlay(problem, { hiddenTests: entry.hiddenTests, ...extra });
-  }
-  if (entry.sampleOnly && !problem.sampleOnly && source !== 'local') {
-    throw new Error('sampleOnly conflicts with hiddenTests');
   }
   if (problem.sampleOnly && !entry.sampleOnly && source !== 'local') {
     throw new Error('hiddenTests required unless sampleOnly is true');

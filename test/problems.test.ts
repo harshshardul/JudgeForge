@@ -71,6 +71,26 @@ test('external array and wrapped pack with overlay, exam eligibility and reset',
   assert.deepEqual(loadProblems().problems, original);
 });
 
+test('sample-only entries are promoted only by overlay hidden tests', t => {
+  const load = fixture(t);
+  const practice = { ...base, sampleOnly: true };
+  const promoted = load(practice, { teacher: { hiddenTests: [hidden] } });
+  assert.deepEqual(promoted.errors, []);
+  const graded = promoted.problems.find(p => p.id === 'teacher')!;
+  assert.equal(graded.sampleOnly, false);
+  assert.equal(examEligible(graded), true);
+
+  const conflict = load({ ...practice, hiddenTests: [hidden] });
+  assert.match(conflict.errors.join(), /teacher: sampleOnly conflicts with hiddenTests/);
+  assert.equal(conflict.loaded, 0);
+
+  const unchanged = load(practice, {});
+  assert.deepEqual(unchanged.errors, []);
+  const sampleOnly = unchanged.problems.find(p => p.id === 'teacher')!;
+  assert.equal(sampleOnly.sampleOnly, true);
+  assert.equal(examEligible(sampleOnly), false);
+});
+
 test('webview results strip hidden inputs, outputs and diagnostics', () => {
   const visible = { actualOutput: 'public' };
   const result = publicResults({ results: [visible, {

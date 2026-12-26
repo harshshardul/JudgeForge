@@ -15,11 +15,15 @@ export function activate(context: vscode.ExtensionContext): void {
     const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
     return value && root ? resolve(root, value) : value;
   };
+  const formatErrors = (errors: string[]) => {
+    const remaining = errors.length - 5;
+    return errors.slice(0, 5).join('; ') + (remaining > 0 ? ` (+${remaining} more)` : '');
+  };
   const reload = () => {
     const bank = loadProblems(path(packKey), path(overlayKey));
     setProblems(bank);
     problemPanel?.refreshProblems();
-    if (bank.errors.length) void vscode.window.showErrorMessage(bank.errors.join('\n'));
+    if (bank.errors.length) void vscode.window.showErrorMessage(formatErrors(bank.errors));
   };
   reload();
   const exam = new Exam(vscode, context.workspaceState, () => problemPanel?.refreshExam());
@@ -38,7 +42,10 @@ export function activate(context: vscode.ExtensionContext): void {
       if (!clear && !pack) return;
       let overlay: string | undefined;
       if (pack) {
-        const choice = await vscode.window.showQuickPick(['Use overlay', 'No overlay']);
+        const choice = await vscode.window.showQuickPick(['Use overlay', 'No overlay'], {
+          title: 'Hidden-test overlay',
+          placeHolder: 'Attach a separate hidden-test overlay JSON file?',
+        });
         if (!choice) return;
         if (choice === 'Use overlay') {
           overlay = await pick('Select hidden-test overlay');
@@ -48,10 +55,10 @@ export function activate(context: vscode.ExtensionContext): void {
       const bank = loadProblems(pack, overlay);
       const summary = `Loaded ${bank.loaded}, skipped ${bank.skipped} custom problems.`;
       if (pack && !bank.loaded) {
-        void vscode.window.showErrorMessage(summary + ' ' + bank.errors.join('\n'));
+        void vscode.window.showErrorMessage(summary + ' ' + formatErrors(bank.errors));
         return;
       }
-      if (bank.errors.length) void vscode.window.showWarningMessage(bank.errors.join('\n'));
+      if (bank.errors.length) void vscode.window.showWarningMessage(formatErrors(bank.errors));
       if (exam.running) return;
       const target = vscode.ConfigurationTarget.Workspace;
       await config().update(packKey, pack, target);
