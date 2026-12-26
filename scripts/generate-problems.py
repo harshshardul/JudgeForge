@@ -43,7 +43,7 @@ def emit(key, title, tier, topic, statement, fmt, constraints, sample, expected,
     problem = dict(id=key, title=title, tier=tier, topic=topic, statement=statement,
                    inputFormat=fmt, outputFormat=output, constraints=constraints,
                    samples=[example], hiddenTests=list(map(test, hidden)))
-    data = (json.dumps(problem, indent=2) + "\n").encode()
+    data = (json.dumps(problem, indent=2) + "\n").encode("utf-8")
     path = ROOT / (key + ".json")
     if args.check:
         if not path.exists() or path.read_bytes() != data:
