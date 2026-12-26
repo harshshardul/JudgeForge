@@ -78,7 +78,11 @@ function host() {
         disabled: false,
         events: {} as Record<string, () => void>,
         addEventListener(name: string, listener: () => void) { this.events[name] = listener; },
-        appendChild(option: { value: string }) { this.value ||= option.value; },
+        setAttribute() {},
+        appendChild(option: { value: string; textContent?: string }) {
+          this.value ||= option.value;
+          if (id === 'diff') this.textContent += option.textContent + '\n';
+        },
       };
       elements.set(id, item);
       return item;
@@ -135,7 +139,7 @@ function host() {
     };
   }
   return {
-    open: () => open(), close: () => close(), loadWebview,
+    open: () => open(), close: () => close(), loadWebview, state,
     get created() { return created; }, get revealed() { return revealed; },
   };
 }
@@ -192,6 +196,7 @@ test('only an accepted Submit marks a problem solved and reload restores it', as
   view.element('stdin').value = '2\n1 2';
   await view.run('custom');
   assert.equal(view.element('solved').checked, false);
+  assert.equal(app.state.has('judgeforge.attempts'), false);
   await view.run('submit');
   assert.equal(view.element('solved').checked, true);
   assert.match(view.options.get(id)!.textContent, /^☑ /);
@@ -205,9 +210,39 @@ test('only an accepted Submit marks a problem solved and reload restores it', as
   const restored = app.loadWebview();
   assert.equal(restored.element('solved').checked, true);
   assert.match(restored.options.get(id)!.textContent, /^☑ /);
+  restored.element('reportToggle').events.click();
+  assert.match(restored.element('reportText').textContent, /Practice · 2 attempts · 1 accepted/);
+  assert.doesNotMatch(restored.element('reportText').textContent, /print|wrong/);
+  restored.element('clearHistory').events.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(restored.element('reportText').textContent, /Practice · 0 attempts/);
+  assert.equal(restored.element('solved').checked, true);
+  assert.equal(restored.code.value, 'print("wrong")');
   restored.enterExam();
+  assert.equal(restored.element('report').hidden, true);
+  assert.equal(restored.element('topicFilter').hidden, true);
   assert.equal(restored.element('solvedStatus').hidden, true);
   assert.equal(restored.options.get(id)!.textContent, 'Array Sum');
+});
+
+test('topic filtering preserves numbering and sample and custom diffs render literal text', async () => {
+  const app = host();
+  app.open();
+  const view = app.loadWebview();
+  view.element('topic').value = 'Strings';
+  view.element('topic').events.change();
+  assert.equal(view.problem.value, 'reverse-text');
+  assert.match(view.element('title').textContent, /^#2 /);
+  view.code.value = 'print("<b>wrong</b>")';
+  await view.run('samples');
+  assert.match(view.element('diff').textContent, /- olleh\n\+ <b>wrong<\/b>/);
+  assert.match(view.element('console').textContent, /Actual:\n<b>wrong<\/b>\r?\n/);
+  view.element('compare').checked = true;
+  view.element('compare').events.change();
+  view.element('expected').value = 'right';
+  await view.run('custom');
+  assert.match(view.element('diff').textContent, /- right\n\+ <b>wrong<\/b>/);
+  assert.equal(app.state.has('judgeforge.attempts'), false);
 });
 
 test('practice limits and sample formatting keep hidden tests masked', () => {

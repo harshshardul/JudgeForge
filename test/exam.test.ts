@@ -62,7 +62,7 @@ function host() {
   const create = () => new Exam(api as unknown as typeof vscode, state as unknown as vscode.Memento,
     () => {}, () => time, judge);
   return {
-    create, settings, warnings, calls, commands, get zen() { return zen; },
+    create, settings, warnings, calls, commands, storage, get zen() { return zen; },
     leaveZen: () => { zen = false; },
     advance: (ms: number) => { time += ms; },
     focus: (value: boolean) => { focused = value; listener?.({ focused }); },
@@ -142,6 +142,11 @@ test('overdue reload submits saved answers once despite concurrent finish calls'
   await Promise.all([resumed.resume(), resumed.finish(), resumed.tick()]);
   await resumed.finish();
   assert.deepEqual(h.calls, ['one', 'two']);
+  const attempts = h.storage.get('judgeforge.attempts') as import('../src/report').Attempt[];
+  assert.equal(attempts.length, resumed.problems.length);
+  assert.equal(attempts.filter(a => a.verdict === 'Passed').length, 2);
+  assert.ok(attempts.every(a => a.mode === 'exam' && a.timeSpentSeconds === 0 && !a.sampleOnly));
+  assert.doesNotMatch(JSON.stringify(attempts), /"code"|"actualOutput"|"expectedOutput"/);
   assert.equal(resumed.view?.expired, true);
   assert.equal(resumed.view?.phase, 'finished');
   assert.equal(h.zen, false);

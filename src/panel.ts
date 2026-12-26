@@ -1,7 +1,9 @@
 import * as vscode from 'vscode';
 import { randomBytes } from 'crypto';
 import { panelProblems, publicResults } from './problems';
-import { judgePractice, judgeSubmission, judgeCustom } from './judge';
+import { judgePractice, judgeSubmission, judgeCustom, outputsMatch } from './judge';
+import { clearHistory, history, recordAttempt, report } from './report';
+import { outputDiff } from './diff';
 import { DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_MEMORY_LIMIT_MB, defaultTimeLimit, runCustomInput } from './runner';
 import { Language } from './types';
 import type { Exam } from './exam';
@@ -35,6 +37,19 @@ interface PracticeTimer {
 }
 
 export class ProblemPanel {
+  private performance() {
+    if (this.exam?.running) return undefined;
+    return report(history(this.workspaceState));
+  }
+
+  private elapsedSeconds(id: string): number {
+    const timer = this.practice?.id === id ? this.practice.timer :
+      this.workspaceState.get<PracticeTimer>('judgeforge.timer.' + id);
+    if (!timer) return 0;
+    const elapsed = timer.elapsedMs + (timer.anchorTimestamp === undefined ? 0 :
+      Math.max(0, Date.now() - timer.anchorTimestamp));
+    return Math.floor(Math.min(elapsed, timer.mode ? timer.mode * 60000 : Infinity) / 1000);
+  }
   private practice?: { id: string; timer: PracticeTimer & { anchorTimestamp: number } };
 
   private pausePractice(): void {
@@ -81,6 +96,12 @@ export class ProblemPanel {
   private async handleMessage(value: unknown): Promise<void> {
     if (!value || typeof value !== 'object') return;
     const message = value as Record<string, unknown>;
+    if (message.type === 'clearHistory') {
+      if (this.exam?.running || this.disposed) return;
+      await clearHistory(this.workspaceState);
+      await this.panel.webview.postMessage({ type: 'report', report: this.performance() });
+      return;
+    }
     if (message.type === 'ready') {
       this.pausePractice();
       const timers: Record<string, PracticeTimer> = {};
@@ -99,6 +120,7 @@ export class ProblemPanel {
       }
       await this.panel.webview.postMessage({
         type: 'init',
+        report: this.performance(),
         drafts,
         timers,
         solved: this.exam?.view ? {} : this.workspaceState.get<Record<string, boolean>>('judgeforge.solved') ?? {},
@@ -148,20 +170,36 @@ export class ProblemPanel {
     this.activeRun = controller;
     try {
       let result: unknown;
+      let diff: ReturnType<typeof outputDiff> = [];
+      const seconds = this.exam?.view ? 0 : this.elapsedSeconds(problem.id);
       let solvedId: string | undefined;
       const options = { signal: controller.signal, timeLimitMs: problem.timeLimitMs,
         outputLimitBytes: problem.outputLimitBytes, memoryLimitMb: problem.memoryLimitMb };
       if (message.type === 'custom') {
         if (typeof message.input !== 'string') return;
         const run = this.exam?.view ? runCustomInput : judgeCustom;
-        result = await run(language, message.code, message.input, options);
+        const custom = await run(language, message.code, message.input, options);
+        result = custom;
+        if (typeof message.expected === 'string' && !custom.compileError && !custom.timedOut &&
+            !custom.outputLimitExceeded && !custom.error && custom.exitCode === 0) {
+          const verdict = outputsMatch(custom.stdout, message.expected) ? 'AC' : 'WA';
+          result = { ...custom, verdict, expectedOutput: message.expected };
+          diff = outputDiff({ verdict, actualOutput: custom.stdout, expectedOutput: message.expected });
+        }
       } else {
         const tests = message.type === 'samples' ? problem.samples : problem.tests;
         if (this.exam?.view) {
-          result = await judgeSubmission(language, message.code, tests, options);
+          const judged = await judgeSubmission(language, message.code, tests, options);
+          result = judged;
+          if (!controller.signal.aborted && this.exam.view?.phase === 'active') {
+            await recordAttempt(this.workspaceState, message.type, problem, 'exam', language, judged);
+          }
         } else {
           const practice = await judgePractice(language, message.code, tests, options);
           result = practice;
+          if (!controller.signal.aborted && !this.exam?.view) {
+            await recordAttempt(this.workspaceState, message.type, problem, 'practice', language, practice, seconds);
+          }
           if (message.type === 'submit' && !controller.signal.aborted && !this.exam?.view &&
               practice.verdict === 'AC' && tests.length > 0 && practice.results.length === tests.length &&
               practice.results.every(test => test.verdict === 'AC')) {
@@ -176,10 +214,18 @@ export class ProblemPanel {
       if (!this.disposed && !controller.signal.aborted &&
           (!this.exam?.view || this.exam.view.phase === 'active')) {
         if (result && typeof result === 'object' && 'results' in result) {
-          result = publicResults(result as import('./types').JudgeResult);
+          const judged = result as import('./types').JudgeResult;
+          if (message.type === 'samples') {
+            for (const test of judged.results) {
+              if (diff.length >= 40) break;
+              diff.push(...outputDiff(test).slice(0, 40 - diff.length));
+            }
+          }
+          result = publicResults(judged);
         }
         const label = submissionLabel(message.type, problem.sampleOnly);
-        await this.panel.webview.postMessage({ type: 'result', result, label, solvedId });
+        await this.panel.webview.postMessage({ type: 'result', result, label, solvedId, diff,
+          report: message.type === 'submit' ? this.performance() : undefined });
       }
     } finally {
       this.activeRun = undefined;
@@ -202,7 +248,8 @@ export class ProblemPanel {
     const exam = this.exam?.view;
     if (exam) this.pausePractice();
     if (exam?.phase !== 'active') this.activeRun?.abort();
-    void this.panel.webview.postMessage({ type: 'exam', exam });
+    void this.panel.webview.postMessage({ type: 'exam', exam,
+      report: exam?.phase === 'finished' ? this.performance() : undefined });
   }
 
   reveal(): void {
@@ -241,6 +288,12 @@ section { min-width: 0; }
 h1 { font-size: 1.5em; margin: 0; } h2 { font-size: 1.15em; }
 textarea, pre { box-sizing: border-box; width: 100%; font-family: var(--vscode-editor-font-family, monospace); font-size: var(--vscode-editor-font-size, 13px); color: var(--vscode-editor-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-panel-border, #777); padding: 10px; }
 #code { min-height: 320px; resize: vertical; tab-size: 4; }
+#constraints { font-size: .9em; }
+#report { max-height: 45vh; overflow: auto; }
+#reportText { line-height: 1.6; }
+#diff span { display: block; }
+#diff .removed { background: var(--vscode-diffEditor-removedLineBackground, #ff000022); }
+#diff .added { background: var(--vscode-diffEditor-insertedLineBackground, #00ff0022); }
 #practiceTimer { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 #practiceTimer[hidden] { display: none; }
 #practiceTime { font-variant-numeric: tabular-nums; }
@@ -253,7 +306,11 @@ button, select { padding: 6px 10px; color: var(--vscode-button-foreground); back
 button:disabled { opacity: .5; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media(max-width: 720px) { main { grid-template-columns: 1fr; } }
 </style></head><body>
-<header><h1>JudgeForge Practice</h1><label>Problem <select id="problem"></select></label></header>
+<header><h1>JudgeForge Practice</h1><label>Problem <select id="problem"></select></label>
+<label id="topicFilter">Topic <select id="topic"><option value="">All topics</option></select></label>
+<button id="reportToggle" aria-controls="report" aria-expanded="false">Report / History</button></header>
+<section id="report" hidden><button id="clearHistory">Clear History</button>
+<pre id="reportText"></pre></section>
 <div id="exam" hidden><strong id="timer"></strong> <span aria-hidden="true"> · </span> <span id="focus"></span>
 <button id="finish">Finish exam</button><p id="warning" role="status"></p></div>
 <div id="practiceTimer" hidden>
@@ -272,7 +329,10 @@ button:disabled { opacity: .5; } pre { white-space: pre-wrap; overflow-wrap: any
 <label for="code">Code editor</label><textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
 <nav><button id="samples">Run samples</button><button id="custom">Run custom input</button><button id="submit">Submit</button></nav>
 <label for="stdin">Custom input</label><textarea id="stdin" rows="3"></textarea>
-<h2>Console</h2><pre id="console" aria-live="polite">Ready.</pre></section></main>
+<label><input type="checkbox" id="compare">Check custom output</label>
+<textarea id="expected" aria-label="Expected custom output" rows="2" hidden></textarea>
+<h2>Console</h2><pre id="console" aria-live="polite">Ready.</pre>
+<pre id="diff" hidden></pre></section></main>
 <script nonce="${nonce}">
 const api = acquireVsCodeApi();
 const el = id => document.getElementById(id);
@@ -281,6 +341,82 @@ const localDrafts = new Map();
 let exam, clock;
 let solved = {};
 const options = new Map();
+const groups = new Map();
+let performanceReport;
+function renderReport() {
+  const panel = el('report');
+  const available = !!performanceReport && (!exam || exam.phase === 'finished');
+  el('reportToggle').hidden = !available;
+  if (!available) {
+    panel.hidden = true;
+    el('reportText').textContent = '';
+    return;
+  }
+  if (panel.hidden) return;
+  const lines = [];
+  const pct = value => Math.round(value * 100) + '%';
+  for (const [name, data] of [['Graded', performanceReport.graded],
+                              ['Sample-only', performanceReport.sampleOnly]]) {
+    lines.push(name);
+    for (const [mode, stats] of [['Overall', data.overall], ['Practice', data.practice], ['Exam', data.exam]]) {
+      lines.push(mode + ' · ' + stats.count + ' attempts · ' + stats.accepted + ' accepted · ' +
+        stats.passed + '/' + stats.total + ' tests · mean ' + stats.averageScore.toFixed(1) + '/100');
+    }
+    if (data.topics.length) lines.push('Topics · lowest acceptance first');
+    for (const item of data.topics) {
+      lines.push(item.topic + ' · ' + pct(item.accuracy) + ' accepted · ' + item.count + ' attempts');
+    }
+    for (const q of data.questions) {
+      lines.push(q.title + ' (' + q.id + ') · best ' + q.bestScore + '/100 · ' +
+        q.attempts + ' attempts · longest timer ' + q.timeSpentSeconds + 's');
+    }
+    lines.push('');
+  }
+  const recent = performanceReport.recent;
+  for (const [heading, rows] of [['Selected problem', recent.filter(a => a.problemId === el('problem').value)],
+                                 ['Workspace', recent]]) {
+    lines.push(heading + ' · recent submissions');
+    for (const a of rows.slice(0, 10)) {
+      lines.push(a.timestamp + ' · ' + a.title + ' · ' + (a.sampleOnly ? 'Sample-only' : 'Graded') +
+        ' · ' + a.mode + ' · ' + a.language + ' · ' + a.verdict + ' · ' + a.score + '/100 · ' +
+        a.timeSpentSeconds + 's');
+    }
+  }
+  el('reportText').textContent = lines.join('\\n');
+}
+el('reportToggle').addEventListener('click', () => {
+  el('report').hidden = !el('report').hidden;
+  el('reportToggle').setAttribute('aria-expanded', String(!el('report').hidden));
+  renderReport();
+});
+el('clearHistory').addEventListener('click', () => api.postMessage({ type: 'clearHistory' }));
+el('compare').addEventListener('change', () => { el('expected').hidden = !el('compare').checked; });
+function renderDiff(changes = []) {
+  const diff = el('diff');
+  diff.textContent = '';
+  diff.hidden = !changes.length;
+  if (diff.hidden) return;
+  diff.textContent = '- expected / + actual · trailing space “·” / tab “→”\\n';
+  for (const change of changes) {
+    const line = document.createElement('span');
+    line.className = change.side === '-' ? 'removed' : 'added';
+    line.textContent = change.side + ' ' + change.text;
+    diff.appendChild(line);
+  }
+}
+el('topic').addEventListener('change', () => {
+  if (exam || busy) return;
+  const topic = el('topic').value;
+  const visible = problems.filter(p => !topic || (p.topic || 'Uncategorized') === topic);
+  const ids = new Set(visible.map(p => p.id));
+  for (const [id, option] of options) option.hidden = !ids.has(id);
+  for (const [tier, group] of groups) group.hidden = !visible.some(p => (p.tier || 'Starter') === tier);
+  if (!ids.has(el('problem').value) && visible.length) {
+    el('problem').value = visible[0].id;
+    selectTimer();
+    renderProblem();
+  }
+});
 const languages = new Map();
 let timers = {}, practiceId, practiceClock;
 function saveTimer() {
@@ -359,6 +495,13 @@ function showExam(next) {
   const entering = !exam;
   exam = next;
   if (entering) {
+    for (const group of groups.values()) group.hidden = false;
+    for (const option of options.values()) option.hidden = false;
+    renderDiff();
+  }
+  el('topicFilter').hidden = true;
+  renderReport();
+  if (entering) {
     for (const problem of problems) {
       updateOption(problem);
       if (problem.id === el('problem').value) updateHeading(problem);
@@ -402,10 +545,12 @@ function renderProblem() {
   currentKey = problem.id + ':' + el('language').value;
   el('code').value = localDrafts.get(currentKey) ?? templates[el('language').value] ?? '';
   el('console').textContent = 'Ready.';
+  renderDiff();
+  renderReport();
 }
 function setBusy(value) {
   busy = value;
-  for (const id of ['samples','custom','submit','problem','language','code','stdin']) el(id).disabled = value;
+  for (const id of ['samples','custom','submit','problem','language','code','stdin','topic','compare','expected']) el(id).disabled = value;
 }
 el('problem').addEventListener('change', () => {
   if (exam) el('language').value = languages.get(el('problem').value) || 'python';
@@ -435,19 +580,35 @@ for (const id of ['samples','custom','submit']) el(id).addEventListener('click',
   if (busy) return;
   setBusy(true);
   el('console').textContent = 'Running…';
-  api.postMessage({ type: id, ...selection(), input: el('stdin').value });
+  renderDiff();
+  api.postMessage({ type: id, ...selection(), input: el('stdin').value,
+    expected: id === 'custom' && el('compare').checked ? el('expected').value : undefined });
 });
 window.addEventListener('message', event => {
   const message = event.data;
+  if (message.report) {
+    performanceReport = message.report;
+    renderReport();
+  }
   if (message.type === 'init') {
     timers = message.timers;
     solved = message.solved;
     exam = message.exam;
     problems = message.problems; templates = message.templates;
+    el('topicFilter').hidden = !!exam;
+    if (!exam) {
+      for (const topic of new Set(problems.map(p => p.topic || 'Uncategorized'))) {
+        const option = document.createElement('option');
+        option.value = option.textContent = topic;
+        el('topic').appendChild(option);
+      }
+      el('topic').value = '';
+    }
     for (const [key, code] of Object.entries(message.drafts)) localDrafts.set(key, code);
     for (const tier of new Set(problems.map(p => p.tier || 'Starter'))) {
       const group = document.createElement('optgroup');
       group.label = tier;
+      groups.set(tier, group);
       for (const p of problems) {
         if ((p.tier || 'Starter') !== tier) continue;
         const number = group.childElementCount + 1;
@@ -476,6 +637,11 @@ window.addEventListener('message', event => {
   } else if (message.type === 'result') {
     setBusy(false);
     const r = message.result;
+    renderDiff(message.diff);
+    if (r.expectedOutput !== undefined && !r.isHidden && !('score' in r)) {
+      el('console').textContent = r.verdict + '\\nActual:\\n' + r.stdout + '\\nExpected:\\n' + r.expectedOutput;
+      return;
+    }
     if (!exam && message.solvedId) {
       solved[message.solvedId] = true;
       const problem = problems.find(p => p.id === message.solvedId);

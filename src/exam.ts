@@ -2,6 +2,7 @@ import type * as vscode from 'vscode';
 import { examEligible, panelProblems } from './problems';
 import { judgeSubmission } from './judge';
 import { Language } from './types';
+import { recordAttempt } from './report';
 
 const key = 'judgeforge.exam';
 const restrictions = {
@@ -211,19 +212,24 @@ export class Exam {
       if (this.disposed) return;
       if (s.results[problem.id]) continue;
       const answer = s.answers[problem.id];
+      let outcome = { verdict: 'Unanswered', score: 0, passedCount: 0, totalCount: problem.tests.length };
       if (!answer?.code.trim()) {
         s.results[problem.id] = 'Unanswered · 0/100';
       } else {
         try {
           const result = await this.judge(answer.language, answer.code, problem.tests,
-            { signal: this.controller.signal });
+            { signal: this.controller.signal, timeLimitMs: problem.timeLimitMs,
+              memoryLimitMb: problem.memoryLimitMb, outputLimitBytes: problem.outputLimitBytes });
           if (this.disposed) return;
+          outcome = result;
           s.results[problem.id] = `${result.verdict} · ${result.score}/${result.maxScore}`;
         } catch {
           if (this.disposed) return;
           s.results[problem.id] = 'Submission failed';
+          outcome.verdict = 'Submission failed';
         }
       }
+      await recordAttempt(this.storage, 'finish', problem, 'exam', answer?.language ?? '—', outcome);
       await this.save();
     }
     if (this.disposed) return;
