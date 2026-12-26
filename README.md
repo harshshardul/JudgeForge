@@ -1,19 +1,32 @@
 # JudgeForge
 
-Practice coding problems and take timed mock exams offline in VS Code.
+Prepare for campus placements, coding rounds, and timed online assessments (OAs) in VS Code. Start with **12 original problems** across three difficulty tiers or bring your own question bank.
 
 [![CI](https://github.com/harshshardul/JudgeForge/actions/workflows/ci.yml/badge.svg)](https://github.com/harshshardul/JudgeForge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-137b65.svg)](CHANGELOG.md)
 
-JudgeForge is an independent, MIT-licensed open-source project. It ships with **12 original problems and 72 verified hidden tests** across three difficulty tiers. The seeded generator checks sample answers, compares generated files byte for byte and cross-checks selected reference solvers against brute force.
+## Built for Placement Prep
 
-## Quick start
+- **Grade offline.** Run Python, C, C++ or Java on your own machine. The built-in problems include 72 hidden tests.
+- **Practice raw stdin and stdout.** Read the input, print only the requested output and try your own edge cases without switching to a web editor.
+- **Rehearse a timed round.** Mock Exam uses one shared countdown, tracks focus switches and keeps exam history separate from Practice results.
+- **Decide what to practice next.** Check acceptance rates by topic in **Report / History**. Compare failed samples or custom output line by line, including trailing whitespace.
+- **Keep hidden cases masked.** The panel and reports omit hidden inputs, expected output, stdout, stderr and diffs. The underlying files are readable on disk.
 
-1. Use VS Code 1.85 or later within the 1.x series. For a local build, install Node.js 22 and Python 3, run `npm install` and `npm run compile`, then press F5 to launch an Extension Development Host.
-2. Install the toolchain for your language and make its executables available on PATH. Run **JudgeForge: Check Compilers & Runtimes** from the Command Palette.
-3. Open a trusted workspace and choose **JudgeForge: Open Practice**. Select a problem and language, write a solution and run the samples.
-4. Choose **Submit** to grade the solution and record the attempt. Open **Report / History** to review results.
+**[Build Your Own Question Bank](problems/README.md)** — Share a practice pack with your club and add a separate file of grading cases for a mock OA.
+
+## 5-Minute Quick Setup
+
+Use VS Code 1.85.0 or later in the 1.x series. Setup time depends on which language tools you already have.
+
+### Students (no build)
+
+1. Download `judgeforge-1.0.0.vsix` from [GitHub Releases](https://github.com/harshshardul/JudgeForge/releases).
+2. Open the Command Palette, choose **Extensions: Install from VSIX...** and select the downloaded file.
+3. Install the toolchain for your language from the table below. Make its executables available on `PATH` and restart VS Code if you changed `PATH`.
+4. Run **JudgeForge: Check Compilers & Runtimes** from the Command Palette to confirm VS Code can find your tools.
+5. Open a trusted workspace and run **JudgeForge: Open Practice**. Pick a problem and language, write your solution, then choose **Run samples** and **Submit**.
 
 | Language | Local toolchain |
 |---|---|
@@ -22,22 +35,23 @@ JudgeForge is an independent, MIT-licensed open-source project. It ships with **
 | C++ | G++ (`g++`) |
 | Java | JDK with `javac` and `java` |
 
+For a timed round, set `judgeforge.examDurationMinutes` in workspace settings before starting a new exam (default **90**, range **1–1440**). Run **JudgeForge: Start or Resume Exam**, then **JudgeForge: Finish Exam** to grade saved answers.
+
+### Contributors (build from source)
+
+With Node.js 22 and Python 3 installed, open the repository in VS Code. Run `npm install` and `npm run compile` from the repository root. Press **F5** to launch an Extension Development Host, then run **JudgeForge: Open Practice** there.
+
 **Run only code you trust.** Submissions execute locally with your account permissions and can access files, the network and other processes. Timeouts, output caps and the Java heap limit provide resource controls. This release has no OS sandbox. See the [security policy](SECURITY.md).
 
-## Features
+## Practice and review
 
-- **Practice** — Filter by topic, navigate numbered `#N` problems and track solved checkboxes. Drafts persist by problem and language. Use a stopwatch or countdown.
-- **Output comparisons** — Inspect line-level differences for failed samples or provide expected output for a custom run. The panel marks blank lines and trailing whitespace, limits diffs to 40 lines and caps visible failure stderr snippets at 240 characters.
-- **Local judge** — Compile or run Python, C, C++ and Java with strict timeouts, per-stream byte caps and a configurable Java heap cap. Practice verdicts include AC, WA, TLE, OLE, RE and CE.
-- **Hidden tests** — The panel and reports mask hidden inputs, expected outputs, raw stdout, stderr and diffs. Local JSON files remain readable on disk.
-- **Mock Exam** — Work against a shared deadline with a fixed roster of graded problems. Resume saved answers and review results after finishing.
-- **Reports** — Keep the latest 200 attempts per workspace. Review best scores, timer readings and topics ranked by lowest acceptance rate. Sample-only scores have their own summary. Clearing history preserves drafts and solved status.
-- **Custom packs** — Load JSON problems and an optional hidden-test overlay. An overlay can promote a sample-only problem to graded Practice and Mock Exam eligibility. See the [pack authoring guide](problems/README.md).
+- **Choose a topic.** Filter numbered problems, track solved tasks and use a stopwatch or countdown. Drafts persist by problem and language.
+- **Debug a mismatch.** For custom input, enable **Check custom output** and supply the expected text. Diffs mark blank lines and trailing whitespace across up to 40 lines. Visible failure messages show up to 240 characters of stderr.
+- **Review a session.** The workspace retains the latest 200 attempts. Check best scores, timer readings and topics ranked by lowest acceptance rate. Sample-only scores have a separate summary. Clearing history preserves drafts and solved status.
 
 ## Screenshots
 
-- TODO `docs/screenshots/practice.png` showing the topic filter, timer and sample diff.
-- TODO `docs/screenshots/history.png` showing Report / History with public sample data.
+Planned screenshots cover the Practice timer and sample diff, plus a Report / History view using public sample data.
 
 ## Commands and workspace settings
 
@@ -78,7 +92,7 @@ Run `npm run package` to compile and build a VSIX. Use **Extensions: Install fro
 
 Planned for **v1.x**
 
-- Docker sandboxed execution.
-- Publication on VS Code Marketplace and Open VSX.
+- Sandboxed execution for submissions.
+- Distribution through extension registries.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
