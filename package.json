@@ -2,7 +2,10 @@
   "name": "judgeforge",
   "displayName": "JudgeForge",
   "description": "Offline multi-language coding practice and timed mock assessment judge for VS Code",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/harshshardul/JudgeForge#readme",
+  "bugs": { "url": "https://github.com/harshshardul/JudgeForge/issues" },
   "publisher": "harshshardul",
   "author": "Harsh Shardul",
   "license": "MIT",
@@ -14,9 +17,12 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Education"
+    "Testing",
+    "Education",
+    "Programming Languages",
+    "Other"
   ],
-  "keywords": ["coding practice", "offline judge", "mock exam", "algorithms"],
+  "keywords": ["coding practice", "offline judge", "mock exam", "algorithms", "Python", "C", "C++", "Java"],
   "activationEvents": ["onStartupFinished"],
   "main": "./out/src/extension.js",
   "contributes": {
@@ -57,6 +63,7 @@
     ]
   },
   "scripts": {
+    "package": "npm run compile && npx --yes @vscode/vsce package --no-dependencies",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node --test out/test/**/*.test.js"

@@ -288,13 +288,15 @@ section { min-width: 0; }
 h1 { font-size: 1.5em; margin: 0; } h2 { font-size: 1.15em; }
 textarea, pre { box-sizing: border-box; width: 100%; font-family: var(--vscode-editor-font-family, monospace); font-size: var(--vscode-editor-font-size, 13px); color: var(--vscode-editor-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-panel-border, #777); padding: 10px; }
 #code { min-height: 320px; resize: vertical; tab-size: 4; }
-#constraints { font-size: .9em; }
-#report { max-height: 45vh; overflow: auto; }
-#reportText { line-height: 1.6; }
+header label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+header select { min-width: 0; max-width: 100%; }
+.historyControls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+#report { margin: 0 0 20px; padding: 10px; border: 1px solid var(--vscode-panel-border, #777); }
+#reportText { max-height: clamp(140px, 38vh, 420px); margin: 0; }
 #diff span { display: block; }
 #diff .removed { background: var(--vscode-diffEditor-removedLineBackground, #ff000022); }
 #diff .added { background: var(--vscode-diffEditor-insertedLineBackground, #00ff0022); }
-#practiceTimer { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+#practiceTimer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
 #practiceTimer[hidden] { display: none; }
 #practiceTime { font-variant-numeric: tabular-nums; }
 #timeUp { color: var(--vscode-descriptionForeground); }
@@ -303,13 +305,22 @@ textarea, pre { box-sizing: border-box; width: 100%; font-family: var(--vscode-e
 #solvedStatus { color: var(--vscode-descriptionForeground); font-size: .85em; white-space: nowrap; }
 #inputFormat, #outputFormat { white-space: pre-line; }
 button, select { padding: 6px 10px; color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 0; }
-button:disabled { opacity: .5; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vscode-dark nav button {
+  background: var(--vscode-button-secondaryBackground, #374151);
+  color: var(--vscode-button-secondaryForeground, #f3f4f6);
+}
+.vscode-dark nav button:hover:enabled { background: var(--vscode-button-secondaryHoverBackground, #475569); }
+button:disabled { opacity: .5; }
+pre { font-size: clamp(11px, .85em, 12px); line-height: 1.35; padding: 8px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+#diff { line-height: 1.3; }
+header label[hidden] { display: none; }
 @media(max-width: 720px) { main { grid-template-columns: 1fr; } }
 </style></head><body>
 <header><h1>JudgeForge Practice</h1><label>Problem <select id="problem"></select></label>
-<label id="topicFilter">Topic <select id="topic"><option value="">All topics</option></select></label>
-<button id="reportToggle" aria-controls="report" aria-expanded="false">Report / History</button></header>
-<section id="report" hidden><button id="clearHistory">Clear History</button>
+<div class="historyControls"><label id="topicFilter">Topic <select id="topic"><option value="">All topics</option></select></label>
+<button id="reportToggle" aria-controls="report" aria-expanded="false">Report / History</button>
+<button id="clearHistory" hidden>Clear History</button></div></header>
+<section id="report" hidden>
 <pre id="reportText"></pre></section>
 <div id="exam" hidden><strong id="timer"></strong> <span aria-hidden="true"> · </span> <span id="focus"></span>
 <button id="finish">Finish exam</button><p id="warning" role="status"></p></div>
@@ -347,6 +358,7 @@ function renderReport() {
   const panel = el('report');
   const available = !!performanceReport && (!exam || exam.phase === 'finished');
   el('reportToggle').hidden = !available;
+  el('clearHistory').hidden = !available || panel.hidden;
   if (!available) {
     panel.hidden = true;
     el('reportText').textContent = '';
@@ -386,6 +398,7 @@ function renderReport() {
 }
 el('reportToggle').addEventListener('click', () => {
   el('report').hidden = !el('report').hidden;
+  el('clearHistory').hidden = el('report').hidden;
   el('reportToggle').setAttribute('aria-expanded', String(!el('report').hidden));
   renderReport();
 });

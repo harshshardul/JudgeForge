@@ -1,6 +1,6 @@
-# TCS NQT Practice IDE
+# JudgeForge
 
-Use [SPEC.md](SPEC.md) for requirements and [PROGRESS.md](PROGRESS.md) for milestone status. Check the implementation and test results before marking a milestone complete.
+Use the [README](README.md) and [pack guide](problems/README.md) for feature and format references.
 
 ## Development
 
@@ -11,11 +11,11 @@ Use [SPEC.md](SPEC.md) for requirements and [PROGRESS.md](PROGRESS.md) for miles
 
 ## Verification
 
-- Run `npm.cmd run compile` to build and `npm.cmd test` to compile and run the Node.js tests on Windows.
+- Run `npm.cmd run compile` on Windows. Follow the [CI workflow](.github/workflows/ci.yml) for targeted tests and the generator check.
 - For runner changes, verify timeout and cancellation clean up the process tree. Check output limits and missing-tool diagnostics. Test C and C++ separately when changing compiler support.
 - If sandbox restrictions affect process cleanup or compilation, report the failure and verify with normal Windows permissions when authorized.
 - For UI changes, exercise the affected commands in a VS Code Extension Development Host and record any unverified behavior.
 
-## Progress
+## Releases
 
-Update `PROGRESS.md` after a milestone or a significant change in status. Record what works, what was verified, and what remains open.
+Update the changelog with verified changes. Keep private packs and local artifacts out of release bundles.

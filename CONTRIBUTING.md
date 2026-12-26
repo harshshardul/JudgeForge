@@ -8,7 +8,8 @@ and open Practice Mode.
 Before opening a pull request, run the targeted tests used by CI.
 
 ```sh
-node --test --test-skip-pattern="cleans up child process tree|gracefully handles C/C[+][+]" out/test/exam.test.js out/test/judge.test.js out/test/panel.test.js out/test/strict-judge.test.js
+python scripts/generate-problems.py --check
+node --test --test-skip-pattern="cleans up child process tree|gracefully handles C/C[+][+]" out/test/exam.test.js out/test/judge.test.js out/test/panel.test.js out/test/strict-judge.test.js out/test/problems.test.js out/test/report.test.js
 ```
 
 Describe the change, platforms tested, results and any gaps in the PR.
