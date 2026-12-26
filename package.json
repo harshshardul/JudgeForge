@@ -1,0 +1,59 @@
+{
+  "name": "judgeforge",
+  "displayName": "JudgeForge",
+  "description": "Offline multi-language coding practice and timed mock assessment judge for VS Code",
+  "version": "0.1.0",
+  "publisher": "harshshardul",
+  "author": "Harsh Shardul",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/harshshardul/JudgeForge.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education"
+  ],
+  "keywords": ["coding practice", "offline judge", "mock exam", "algorithms"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "JudgeForge",
+      "properties": {
+        "judgeforge.examDurationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440,
+          "default": 90,
+          "scope": "window",
+          "description": "Shared time limit in minutes for a new exam."
+        }
+      }
+    },
+    "commands": [
+      { "command": "judgeforge.startExam", "title": "JudgeForge: Start or Resume Exam" },
+      { "command": "judgeforge.finishExam", "title": "JudgeForge: Finish Exam" },
+      {
+        "command": "judgeforge.openPractice",
+        "title": "JudgeForge: Open Practice"
+      },
+      {
+        "command": "judgeforge.checkTools",
+        "title": "JudgeForge: Check Compilers & Runtimes"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

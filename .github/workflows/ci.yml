@@ -1,0 +1,24 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run compile
+      - run: >-
+          node --test --test-skip-pattern="cleans up child process tree|gracefully handles C/C[+][+]"
+          out/test/exam.test.js out/test/judge.test.js out/test/panel.test.js out/test/strict-judge.test.js

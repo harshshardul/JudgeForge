@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+src/**
+sources/**
+scripts/**
+test/**
+out/test/**
+tsconfig.json
+.gitignore
+SPEC.md
+PROGRESS.md
+*.py
+*.vsix
+.github/**
+CONTRIBUTING.md
+SECURITY.md
+problems/local-*.json

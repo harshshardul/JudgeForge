@@ -1,0 +1,523 @@
+import * as vscode from 'vscode';
+import { randomBytes } from 'crypto';
+import { examEligible, panelProblems } from './problems';
+import { judgePractice, judgeSubmission, judgeCustom } from './judge';
+import { DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_MEMORY_LIMIT_MB, defaultTimeLimit, runCustomInput } from './runner';
+import { Language } from './types';
+import type { Exam } from './exam';
+
+const templates: Record<Language, string> = {
+  python: '# Read from standard input and print your answer\n',
+  cpp: '#include <iostream>\nusing namespace std;\nint main() {\n    return 0;\n}\n',
+  c: '#include <stdio.h>\nint main(void) {\n    return 0;\n}\n',
+  java: 'public class Main {\n    public static void main(String[] args) {\n    }\n}\n',
+};
+
+function limitsLine(problem: import('./problems').Problem): string {
+  const seconds = (language: Language) => {
+    const value = (problem.timeLimitMs ?? defaultTimeLimit(language)) / 1000;
+    return Number.isInteger(value) ? value.toFixed(1) : String(value);
+  };
+  const bytes = problem.outputLimitBytes ?? DEFAULT_MAX_OUTPUT_BYTES;
+  const output = bytes % (1024 * 1024) === 0 ? bytes / (1024 * 1024) + ' MB'
+    : bytes % 1024 === 0 ? bytes / 1024 + ' KB' : bytes + ' B';
+  return `Limits: ${seconds('python')}s Python/Java · ${seconds('c')}s C/C++ · ${problem.memoryLimitMb ?? DEFAULT_MEMORY_LIMIT_MB} MB · ${output} output per stream · Isolated stdin/stdout · Memory cap applies to Java heap only`;
+}
+
+export function submissionLabel(type: unknown, sampleOnly?: boolean): string {
+  return type === 'submit' && sampleOnly ? 'Sample-only (no hidden tests)' : '';
+}
+
+interface PracticeTimer {
+  mode: number;
+  elapsedMs: number;
+  anchorTimestamp?: number;
+}
+
+export class ProblemPanel {
+  private practice?: { id: string; timer: PracticeTimer & { anchorTimestamp: number } };
+
+  private pausePractice(): void {
+    if (!this.practice) return;
+    const { id, timer } = this.practice;
+    const elapsedMs = timer.elapsedMs + Math.max(0, Date.now() - timer.anchorTimestamp);
+    this.practice = undefined;
+    void this.workspaceState.update('judgeforge.timer.' + id, {
+      mode: timer.mode, elapsedMs: timer.mode ? Math.min(elapsedMs, timer.mode * 60000) : elapsedMs,
+    });
+  }
+  private readonly panel: vscode.WebviewPanel;
+  private activeRun?: AbortController;
+  private disposed = false;
+  private initialized = false;
+  private panelWaiter?: (active: boolean) => void;
+
+  constructor(private readonly workspaceState: vscode.Memento, onDispose: () => void,
+              private readonly exam?: Exam) {
+    this.panel = vscode.window.createWebviewPanel(
+      'judgeforge.practicePanel', 'JudgeForge Practice', vscode.ViewColumn.One,
+      { enableScripts: true, localResourceRoots: [] }
+    );
+    this.panel.webview.onDidReceiveMessage((message: unknown) => {
+      void this.handleMessage(message).catch((error: unknown) => {
+        if (!this.disposed && (!this.exam?.view || this.exam.view.phase === 'active')) {
+          void this.panel.webview.postMessage({ type: 'error', text: String(error) });
+        }
+      });
+    });
+    this.panel.onDidDispose(() => {
+      this.pausePractice();
+      this.disposed = true;
+      this.panelWaiter?.(false);
+      this.activeRun?.abort();
+      onDispose();
+    });
+    this.panel.onDidChangeViewState(() => {
+      if (this.initialized && this.panel.active) this.panelWaiter?.(true);
+    });
+    this.panel.webview.html = getHtml(this.panel.webview);
+  }
+
+  private async handleMessage(value: unknown): Promise<void> {
+    if (!value || typeof value !== 'object') return;
+    const message = value as Record<string, unknown>;
+    if (message.type === 'ready') {
+      this.pausePractice();
+      const timers: Record<string, PracticeTimer> = {};
+      const drafts: Record<string, string> = {};
+      const available = this.exam?.view ? panelProblems.filter(examEligible) : panelProblems;
+      for (const problem of available) {
+        if (!this.exam?.view) {
+          const timer = this.workspaceState.get<PracticeTimer>('judgeforge.timer.' + problem.id);
+          if (timer) timers[problem.id] = timer;
+        }
+        for (const language of Object.keys(templates)) {
+          const key = problem.id + ':' + language;
+          const code = this.exam?.view ? undefined : this.workspaceState.get<string>('judgeforge.draft.' + key);
+          if (typeof code === 'string') drafts[key] = code;
+        }
+      }
+      await this.panel.webview.postMessage({
+        type: 'init',
+        drafts,
+        timers,
+        solved: this.exam?.view ? {} : this.workspaceState.get<Record<string, boolean>>('judgeforge.solved') ?? {},
+        exam: this.exam?.view,
+        answers: this.exam?.answers,
+        problems: available.map(problem => {
+          const { id, title, statement, inputFormat, outputFormat, samples,
+            tier, topic, difficulty, constraints, explanation, sampleOnly } = problem;
+          return { id, title, statement, inputFormat, outputFormat, samples,
+            tier, topic, difficulty, constraints, explanation, sampleOnly,
+            limits: this.exam?.view ? '' : limitsLine(problem) };
+        }),
+        templates,
+      });
+      this.initialized = true;
+      if (!this.disposed && this.panel.active) this.panelWaiter?.(true);
+      return;
+    }
+    const problem = panelProblems.find((item) => item.id === message.problemId);
+    if (message.type === 'practiceTimer') {
+      if (!problem || this.disposed || this.exam?.view || !message.timer || typeof message.timer !== 'object') return;
+      const { mode, elapsedMs, anchorTimestamp } = message.timer as PracticeTimer;
+      if (![0, 20, 30, 45, 60].includes(mode) || !Number.isFinite(elapsedMs) || elapsedMs < 0 ||
+          (anchorTimestamp !== undefined && !Number.isFinite(anchorTimestamp))) return;
+      if (this.practice?.id !== problem.id) this.pausePractice();
+      const timer = { mode, elapsedMs, anchorTimestamp };
+      this.practice = anchorTimestamp === undefined ? undefined : { id: problem.id, timer: { ...timer, anchorTimestamp } };
+      await this.workspaceState.update('judgeforge.timer.' + problem.id, timer);
+      return;
+    }
+    const language = message.language as Language;
+    if (!problem || typeof language !== 'string' || !Object.hasOwn(templates, language) || typeof message.code !== 'string') return;
+    if (this.exam?.view) {
+      if (message.type === 'finish') {
+        await this.exam.finish();
+        return;
+      }
+      if (!await this.exam.answer(problem.id, language, message.code)) return;
+      if (message.type === 'draft') return;
+    } else if (message.type === 'draft') {
+      await this.workspaceState.update('judgeforge.draft.' + problem.id + ':' + language, message.code);
+      return;
+    }
+    if (!['samples', 'custom', 'submit'].includes(String(message.type)) || this.activeRun) return;
+    const controller = new AbortController();
+    this.activeRun = controller;
+    try {
+      let result: unknown;
+      let solvedId: string | undefined;
+      const options = { signal: controller.signal, timeLimitMs: problem.timeLimitMs,
+        outputLimitBytes: problem.outputLimitBytes, memoryLimitMb: problem.memoryLimitMb };
+      if (message.type === 'custom') {
+        if (typeof message.input !== 'string') return;
+        const run = this.exam?.view ? runCustomInput : judgeCustom;
+        result = await run(language, message.code, message.input, options);
+      } else {
+        const tests = message.type === 'samples' ? problem.samples : problem.tests;
+        if (this.exam?.view) {
+          result = await judgeSubmission(language, message.code, tests, options);
+        } else {
+          const practice = await judgePractice(language, message.code, tests, options);
+          result = practice;
+          if (message.type === 'submit' && !controller.signal.aborted && !this.exam?.view &&
+              practice.verdict === 'AC' && tests.length > 0 && practice.results.length === tests.length &&
+              practice.results.every(test => test.verdict === 'AC')) {
+            const solved = this.workspaceState.get<Record<string, boolean>>('judgeforge.solved') ?? {};
+            if (!solved[problem.id]) {
+              await this.workspaceState.update('judgeforge.solved', { ...solved, [problem.id]: true });
+            }
+            solvedId = problem.id;
+          }
+        }
+      }
+      if (!this.disposed && !controller.signal.aborted &&
+          (!this.exam?.view || this.exam.view.phase === 'active')) {
+        if (this.exam?.view && result && typeof result === 'object' && 'results' in result) {
+          const judged = result as import('./types').JudgeResult;
+          judged.results = judged.results.map((test) => test.isHidden
+            ? { index: test.index, isHidden: true, verdict: test.verdict, timeMs: test.timeMs,
+                weight: test.weight, earnedWeight: test.earnedWeight }
+            : test);
+        }
+        const label = submissionLabel(message.type, problem.sampleOnly);
+        await this.panel.webview.postMessage({ type: 'result', result, label, solvedId });
+      }
+    } finally {
+      this.activeRun = undefined;
+    }
+  }
+
+  get examFinished(): boolean {
+    return this.exam?.view?.phase === 'finished';
+  }
+
+  refreshExam(): void {
+    const exam = this.exam?.view;
+    if (exam) this.pausePractice();
+    if (exam?.phase !== 'active') this.activeRun?.abort();
+    void this.panel.webview.postMessage({ type: 'exam', exam });
+  }
+
+  reveal(): void {
+    this.panel.reveal();
+  }
+
+  async whenActive(): Promise<boolean> {
+    if (this.disposed) return false;
+    if (this.initialized && this.panel.active) return true;
+    // Still enter Zen if the host never acknowledges the reveal.
+    const timeout = setTimeout(() => this.panelWaiter?.(!this.disposed), 10000);
+    try {
+      return await new Promise<boolean>(resolve => { this.panelWaiter = resolve; });
+    } finally {
+      clearTimeout(timeout);
+      this.panelWaiter = undefined;
+    }
+  }
+
+  dispose(): void {
+    this.panel.dispose();
+  }
+}
+
+function getHtml(webview: vscode.Webview): string {
+  const nonce = randomBytes(18).toString('base64');
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource} 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style nonce="${nonce}">
+body { color: var(--vscode-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-font-family); padding: 16px; }
+header, nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+main { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.4fr); gap: 20px; }
+section { min-width: 0; }
+h1 { font-size: 1.5em; margin: 0; } h2 { font-size: 1.15em; }
+textarea, pre { box-sizing: border-box; width: 100%; font-family: var(--vscode-editor-font-family, monospace); font-size: var(--vscode-editor-font-size, 13px); color: var(--vscode-editor-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-panel-border, #777); padding: 10px; }
+#code { min-height: 320px; resize: vertical; tab-size: 4; }
+#practiceTimer { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+#practiceTimer[hidden] { display: none; }
+#practiceTime { font-variant-numeric: tabular-nums; }
+#timeUp { color: var(--vscode-descriptionForeground); }
+#practiceLimits { color: var(--vscode-descriptionForeground); font-size: .9em; }
+.problemHeading { display: flex; align-items: center; gap: 8px; }
+#solvedStatus { color: var(--vscode-descriptionForeground); font-size: .85em; white-space: nowrap; }
+#inputFormat, #outputFormat { white-space: pre-line; }
+button, select { padding: 6px 10px; color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 0; }
+button:disabled { opacity: .5; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(max-width: 720px) { main { grid-template-columns: 1fr; } }
+</style></head><body>
+<header><h1>JudgeForge Practice</h1><label>Problem <select id="problem"></select></label></header>
+<div id="exam" hidden><strong id="timer"></strong> <span aria-hidden="true"> · </span> <span id="focus"></span>
+<button id="finish">Finish exam</button><p id="warning" role="status"></p></div>
+<div id="practiceTimer" hidden>
+<select id="practiceMode" aria-label="Practice timer mode"><option value="0">Stopwatch</option>
+<option value="20">20m</option><option value="30">30m</option><option value="45">45m</option><option value="60">60m</option></select>
+<strong id="practiceTime">00:00</strong><button id="practiceToggle">Start</button>
+<button id="practiceReset">Reset</button><span id="timeUp" role="status"></span>
+</div>
+<main><section><div class="problemHeading"><h2 id="title"></h2>
+<label id="solvedStatus" hidden><input id="solved" type="checkbox" disabled aria-label="Solved"><span id="solvedLabel">Solved</span></label>
+</div><p id="metadata"></p><p id="practiceLimits" hidden></p><p id="statement"></p>
+<div id="limits" hidden><h2>Constraints</h2><pre id="constraints"></pre></div>
+<h2>Input format</h2><p id="inputFormat"></p><h2>Output format</h2><p id="outputFormat"></p>
+<h2>Samples</h2><pre id="examples"></pre><p id="explanation"></p></section>
+<section><nav><label>Language <select id="language"><option value="python">Python</option><option value="cpp">C++</option><option value="java">Java</option><option value="c">C</option></select></label></nav>
+<label for="code">Code editor</label><textarea id="code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+<nav><button id="samples">Run samples</button><button id="custom">Run custom input</button><button id="submit">Submit</button></nav>
+<label for="stdin">Custom input</label><textarea id="stdin" rows="3"></textarea>
+<h2>Console</h2><pre id="console" aria-live="polite">Ready.</pre></section></main>
+<script nonce="${nonce}">
+const api = acquireVsCodeApi();
+const el = id => document.getElementById(id);
+let problems = [], templates = {}, currentKey = '', busy = false;
+const localDrafts = new Map();
+let exam, clock;
+let solved = {};
+const options = new Map();
+const languages = new Map();
+let timers = {}, practiceId, practiceClock;
+function saveTimer() {
+  api.postMessage({ type: 'practiceTimer', problemId: practiceId, timer: timers[practiceId] });
+}
+function pauseTimer() {
+  clearInterval(practiceClock);
+  const timer = timers[practiceId];
+  if (timer?.anchorTimestamp === undefined) return;
+  timer.elapsedMs += Math.max(0, Date.now() - timer.anchorTimestamp);
+  if (timer.mode) timer.elapsedMs = Math.min(timer.elapsedMs, timer.mode * 60000);
+  delete timer.anchorTimestamp;
+  saveTimer();
+}
+function renderTimer() {
+  const timer = timers[practiceId];
+  const running = timer.anchorTimestamp !== undefined;
+  const elapsed = timer.elapsedMs + (running ? Math.max(0, Date.now() - timer.anchorTimestamp) : 0);
+  const remaining = timer.mode * 60000 - elapsed;
+  const expired = timer.mode > 0 && remaining <= 0;
+  if (expired && running) pauseTimer();
+  const seconds = timer.mode ? Math.max(0, Math.ceil(remaining / 1000)) : Math.floor(elapsed / 1000);
+  const pad = n => String(n).padStart(2, '0');
+  const hours = Math.floor(seconds / 3600);
+  el('practiceTime').textContent = (hours ? pad(hours) + ':' : '') +
+    pad(Math.floor(seconds / 60) % 60) + ':' + pad(seconds % 60);
+  el('practiceToggle').textContent = running && !expired ? 'Pause' : 'Start';
+  el('practiceToggle').disabled = expired;
+  el('timeUp').textContent = expired ? 'Time up' : '';
+}
+function selectTimer() {
+  pauseTimer();
+  practiceId = el('problem').value;
+  const timer = timers[practiceId] ??= { mode: 0, elapsedMs: 0 };
+  if (timer.anchorTimestamp !== undefined) pauseTimer();
+  el('practiceMode').value = String(timer.mode);
+  el('practiceTimer').hidden = false;
+  renderTimer();
+}
+function resetTimer() {
+  if (exam || !practiceId) return;
+  clearInterval(practiceClock);
+  timers[practiceId] = { mode: Number(el('practiceMode').value), elapsedMs: 0 };
+  saveTimer();
+  renderTimer();
+}
+el('practiceMode').addEventListener('change', resetTimer);
+el('practiceReset').addEventListener('click', resetTimer);
+el('practiceToggle').addEventListener('click', () => {
+  if (exam || !practiceId || el('practiceToggle').disabled) return;
+  const timer = timers[practiceId];
+  if (timer.anchorTimestamp !== undefined) pauseTimer();
+  else {
+    timer.anchorTimestamp = Date.now();
+    saveTimer();
+    practiceClock = setInterval(renderTimer, 250);
+  }
+  renderTimer();
+});
+window.addEventListener('pagehide', pauseTimer);
+function updateOption(problem) {
+  const prefix = solved[problem.id] ? '☑ ' : '☐ ';
+  options.get(problem.id).textContent = exam ? problem.title : prefix + problem.numberedTitle;
+}
+function updateHeading(problem) {
+  el('title').textContent = exam ? problem.title : problem.numberedTitle;
+  el('solvedStatus').hidden = !!exam;
+  el('solved').checked = !exam && !!solved[problem.id];
+  el('solvedLabel').hidden = !el('solved').checked;
+}
+function showExam(next) {
+  if (!next || !problems.length) return;
+  pauseTimer();
+  el('practiceTimer').hidden = true;
+  el('practiceLimits').hidden = true;
+  const entering = !exam;
+  exam = next;
+  if (entering) {
+    for (const problem of problems) {
+      updateOption(problem);
+      if (problem.id === el('problem').value) updateHeading(problem);
+    }
+  }
+  el('exam').hidden = false;
+  el('focus').textContent = 'Focus switches: ' + exam.focusSwitches;
+  el('warning').textContent = exam.warnings.length && exam.phase === 'active'
+    ? exam.warnings.at(-1) + ' minutes or less remaining' : '';
+  clearInterval(clock);
+  el('finish').disabled = exam.phase !== 'active';
+  if (exam.phase !== 'active') {
+    setBusy(true);
+    el('timer').textContent = exam.expired ? 'Time expired' : 'Exam ended';
+    el('console').textContent = exam.phase === 'finishing' ? 'Submitting…' :
+      problems.map(p => p.title + ' — ' + exam.results[p.id]).join('\\n');
+    return;
+  }
+  const update = () => {
+    const seconds = Math.max(0, Math.ceil((exam.deadline - Date.now()) / 1000));
+    el('timer').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    if (!seconds) setBusy(true);
+  };
+  update();
+  clock = setInterval(update, 1000);
+}
+el('finish').addEventListener('click', () => api.postMessage({ type: 'finish', ...selection() }));
+function selection() { return { problemId: el('problem').value, language: el('language').value, code: el('code').value }; }
+function renderProblem() {
+  const problem = problems.find(p => p.id === el('problem').value);
+  if (!problem) return;
+  el('practiceLimits').hidden = !!exam || !problem.limits;
+  el('practiceLimits').textContent = problem.limits || '';
+  el('metadata').textContent = [problem.tier, problem.topic, problem.difficulty].filter(Boolean).join(' · ');
+  el('limits').hidden = !problem.constraints;
+  el('constraints').textContent = problem.constraints || '';
+  el('explanation').textContent = problem.explanation || '';
+  updateHeading(problem);
+  for (const id of ['statement','inputFormat','outputFormat']) el(id).textContent = problem[id];
+  el('examples').textContent = problem.samples.map(s => 'Input\\n' + s.input + '\\nOutput\\n' + s.expectedOutput).join('\\n');
+  currentKey = problem.id + ':' + el('language').value;
+  el('code').value = localDrafts.get(currentKey) ?? templates[el('language').value] ?? '';
+  el('console').textContent = 'Ready.';
+}
+function setBusy(value) {
+  busy = value;
+  for (const id of ['samples','custom','submit','problem','language','code','stdin']) el(id).disabled = value;
+}
+el('problem').addEventListener('change', () => {
+  if (exam) el('language').value = languages.get(el('problem').value) || 'python';
+  else selectTimer();
+  renderProblem();
+});
+el('language').addEventListener('change', () => {
+  renderProblem();
+  if (exam) {
+    languages.set(el('problem').value, el('language').value);
+    api.postMessage({ type: 'draft', ...selection() });
+  }
+});
+el('code').addEventListener('input', () => {
+  localDrafts.set(currentKey, el('code').value);
+  api.postMessage({ type: 'draft', ...selection() });
+});
+el('code').addEventListener('keydown', event => {
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const editor = el('code');
+    editor.setRangeText('    ', editor.selectionStart, editor.selectionEnd, 'end');
+    editor.dispatchEvent(new Event('input'));
+  }
+});
+for (const id of ['samples','custom','submit']) el(id).addEventListener('click', () => {
+  if (busy) return;
+  setBusy(true);
+  el('console').textContent = 'Running…';
+  api.postMessage({ type: id, ...selection(), input: el('stdin').value });
+});
+window.addEventListener('message', event => {
+  const message = event.data;
+  if (message.type === 'init') {
+    timers = message.timers;
+    solved = message.solved;
+    exam = message.exam;
+    problems = message.problems; templates = message.templates;
+    for (const [key, code] of Object.entries(message.drafts)) localDrafts.set(key, code);
+    for (const tier of new Set(problems.map(p => p.tier || 'Starter'))) {
+      const group = document.createElement('optgroup');
+      group.label = tier;
+      for (const p of problems) {
+        if ((p.tier || 'Starter') !== tier) continue;
+        const number = group.childElementCount + 1;
+        p.numberedTitle = '#' + number + ' · ' + p.title;
+        const option = document.createElement('option'); option.value = p.id;
+        options.set(p.id, option);
+        updateOption(p);
+        group.appendChild(option);
+      }
+      if (group.childElementCount) el('problem').appendChild(group);
+    }
+    if (message.exam) {
+      for (const [id, answer] of Object.entries(message.answers)) {
+        languages.set(id, answer.language);
+        localDrafts.set(id + ':' + answer.language, answer.code);
+      }
+      el('language').value = languages.get(el('problem').value) || 'python';
+    }
+    renderProblem();
+    if (!message.exam) selectTimer();
+    showExam(message.exam);
+  } else if (message.type === 'exam') {
+    showExam(message.exam);
+  } else if (message.type === 'error') {
+    setBusy(false); el('console').textContent = message.text;
+  } else if (message.type === 'result') {
+    setBusy(false);
+    const r = message.result;
+    if (!exam && message.solvedId) {
+      solved[message.solvedId] = true;
+      const problem = problems.find(p => p.id === message.solvedId);
+      updateOption(problem);
+      if (problem.id === el('problem').value) updateHeading(problem);
+    }
+    if (!exam && 'score' in r) {
+      let hidden = 0;
+      el('console').textContent = [
+        message.label,
+        r.verdict + ' · ' + r.score + '/' + r.maxScore + ' · ' + r.passedCount + '/' + r.totalCount + ' passed · ' + r.elapsedMs + ' ms',
+        r.missingToolHelp || r.compileOutput || '',
+        ...r.results.map(t => {
+          const status = t.verdict + ' (' + t.elapsedMs + ' ms)';
+          if (t.isHidden) return 'Hidden Test ' + (++hidden) + ': ' + status;
+          return ['Sample Test ' + (t.index + 1) + ': ' + status, t.message,
+            'Input:\\n' + t.input, 'Actual:\\n' + t.actualOutput, 'Expected:\\n' + t.expectedOutput,
+            t.stderr].filter(Boolean).join('\\n');
+        })
+      ].filter(Boolean).join('\\n');
+      return;
+    }
+    if (!exam) {
+      el('console').textContent = [r.verdict + ' (' + r.elapsedMs + ' ms)',
+        r.verdict === 'RE' ? 'Exit code: ' + r.exitCode : '', r.stdout, r.stderr, r.missingToolHelp]
+        .filter(Boolean).join('\\n');
+      return;
+    }
+    if ('score' in r) {
+      el('console').textContent = [
+        message.label,
+        r.verdict + ' · ' + r.score + '/' + r.maxScore + ' · ' + r.passedCount + '/' + r.totalCount + ' passed',
+        r.missingToolHelp || r.compileOutput || '',
+        ...r.results.map(t => 'Test ' + (t.index + 1) + (t.isHidden ? ' (hidden)' : '') + ': ' + t.verdict +
+          (t.message ? ' — ' + t.message : '') +
+          (!t.isHidden && t.actualOutput !== undefined ? '\\nActual: ' + t.actualOutput + '\\nExpected: ' + t.expectedOutput : '') +
+          (!t.isHidden && t.stderr ? '\\n' + t.stderr : ''))
+      ].filter(Boolean).join('\\n');
+    } else {
+      el('console').textContent = [
+        r.compileError ? 'Compile Error' : r.timedOut ? 'Time Limit Exceeded' :
+        r.outputLimitExceeded ? 'Output limit exceeded' : 'Exit code: ' + r.exitCode,
+        r.stdout, r.stderr, r.missingToolHelp
+      ].filter(Boolean).join('\\n');
+    }
+  }
+});
+api.postMessage({ type: 'ready' });
+</script></body></html>`;
+}
