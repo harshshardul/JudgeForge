@@ -245,6 +245,23 @@ test('topic filtering preserves numbering and sample and custom diffs render lit
   assert.equal(app.state.has('judgeforge.attempts'), false);
 });
 
+test('visible failures show capped literal stderr after the exit code and hide private diagnostics', () => {
+  const app = host();
+  app.open();
+  const view = app.loadWebview();
+  const stderr = '<b>error</b>' + 'x'.repeat(300) + 'cutoff';
+  view.result({ verdict: 'RE', elapsedMs: 3, score: 0, results: [
+    { index: 0, verdict: 'RE', message: 'Exited with code 1', stderr },
+    { index: 1, verdict: 'RE', isHidden: true, stderr: 'private' },
+  ] });
+  const output = view.element('console');
+  assert.match(output.textContent, /Exited with code 1\nstderr: <b>error<\/b>x+…/);
+  assert.doesNotMatch(output.textContent, /private|cutoff/);
+  view.result({ verdict: 'CE', elapsedMs: 1, exitCode: 2, stderr });
+  assert.match(output.textContent, /Exit code: 2\nstderr: <b>error<\/b>x+…/);
+  assert.doesNotMatch(output.textContent, /cutoff/);
+});
+
 test('practice limits and sample formatting keep hidden tests masked', () => {
   const app = host();
   app.open();

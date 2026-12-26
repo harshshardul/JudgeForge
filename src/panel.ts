@@ -404,6 +404,14 @@ function renderDiff(changes = []) {
     diff.appendChild(line);
   }
 }
+function diagnostic(result) {
+  if (result.isHidden || !result.stderr) return '';
+  const failure = ['RE', 'CE', 'Runtime Error', 'Compile Error'].includes(result.verdict) ||
+    result.compileError || (result.exitCode != null && result.exitCode !== 0);
+  if (!failure) return result.stderr;
+  const snippet = result.stderr.slice(0, 240).replace(/[\\x00-\\x09\\x0b-\\x1f\\x7f-\\x9f]/g, ' ');
+  return 'stderr: ' + snippet + (result.stderr.length > 240 ? '…' : '');
+}
 el('topic').addEventListener('change', () => {
   if (exam || busy) return;
   const topic = el('topic').value;
@@ -638,6 +646,10 @@ window.addEventListener('message', event => {
     setBusy(false);
     const r = message.result;
     renderDiff(message.diff);
+    if (r.isHidden) {
+      el('console').textContent = r.verdict;
+      return;
+    }
     if (r.expectedOutput !== undefined && !r.isHidden && !('score' in r)) {
       el('console').textContent = r.verdict + '\\nActual:\\n' + r.stdout + '\\nExpected:\\n' + r.expectedOutput;
       return;
@@ -653,20 +665,21 @@ window.addEventListener('message', event => {
       el('console').textContent = [
         message.label,
         r.verdict + ' · ' + r.score + '/' + r.maxScore + ' · ' + r.passedCount + '/' + r.totalCount + ' passed · ' + r.elapsedMs + ' ms',
-        r.missingToolHelp || r.compileOutput || '',
+        r.missingToolHelp || r.compileOutput || '', diagnostic(r),
         ...r.results.map(t => {
           const status = t.verdict + ' (' + t.elapsedMs + ' ms)';
           if (t.isHidden) return 'Hidden Test ' + (++hidden) + ': ' + status;
-          return ['Sample Test ' + (t.index + 1) + ': ' + status, t.message,
-            'Input:\\n' + t.input, 'Actual:\\n' + t.actualOutput, 'Expected:\\n' + t.expectedOutput,
-            t.stderr].filter(Boolean).join('\\n');
+          return ['Sample Test ' + (t.index + 1) + ': ' + status, t.message, diagnostic(t),
+            'Input:\\n' + t.input, 'Actual:\\n' + t.actualOutput, 'Expected:\\n' + t.expectedOutput]
+            .filter(Boolean).join('\\n');
         })
       ].filter(Boolean).join('\\n');
       return;
     }
     if (!exam) {
       el('console').textContent = [r.verdict + ' (' + r.elapsedMs + ' ms)',
-        r.verdict === 'RE' ? 'Exit code: ' + r.exitCode : '', r.stdout, r.stderr, r.missingToolHelp]
+        ['RE', 'CE'].includes(r.verdict) && r.exitCode != null ? 'Exit code: ' + r.exitCode : '',
+        diagnostic(r), r.stdout, r.missingToolHelp]
         .filter(Boolean).join('\\n');
       return;
     }
@@ -674,17 +687,17 @@ window.addEventListener('message', event => {
       el('console').textContent = [
         message.label,
         r.verdict + ' · ' + r.score + '/' + r.maxScore + ' · ' + r.passedCount + '/' + r.totalCount + ' passed',
-        r.missingToolHelp || r.compileOutput || '',
+        r.missingToolHelp || r.compileOutput || '', diagnostic(r),
         ...r.results.map(t => 'Test ' + (t.index + 1) + (t.isHidden ? ' (hidden)' : '') + ': ' + t.verdict +
           (t.message ? ' — ' + t.message : '') +
-          (!t.isHidden && t.actualOutput !== undefined ? '\\nActual: ' + t.actualOutput + '\\nExpected: ' + t.expectedOutput : '') +
-          (!t.isHidden && t.stderr ? '\\n' + t.stderr : ''))
+          (!t.isHidden && t.stderr ? '\\n' + diagnostic(t) : '') +
+          (!t.isHidden && t.actualOutput !== undefined ? '\\nActual: ' + t.actualOutput + '\\nExpected: ' + t.expectedOutput : ''))
       ].filter(Boolean).join('\\n');
     } else {
       el('console').textContent = [
         r.compileError ? 'Compile Error' : r.timedOut ? 'Time Limit Exceeded' :
         r.outputLimitExceeded ? 'Output limit exceeded' : 'Exit code: ' + r.exitCode,
-        r.stdout, r.stderr, r.missingToolHelp
+        diagnostic(r), r.stdout, r.missingToolHelp
       ].filter(Boolean).join('\\n');
     }
   }
