@@ -1,0 +1,542 @@
+[
+  {
+    "id": "nqt-chatgpt-01",
+    "title": "Shuttle Trips",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A passengers need a ride. A shuttle carries at most B passengers per trip. Find the minimum trips needed.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "17 5\n",
+        "output": "4\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-02",
+    "title": "Clock Wrap",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A clock starts at hour A modulo 24. Find the hour after B more hours using values 0 through 23.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "22 5\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-03",
+    "title": "Shared Tiles",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A rectangular floor measures A by B units. Cover it exactly with equal square tiles of integer side length without cutting. Find the minimum tile count.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "12 8\n",
+        "output": "6\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-04",
+    "title": "Ticket Bundles",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A tickets cost 7 rupees each or 30 rupees per bundle of B. Buy exactly A tickets at minimum cost. Find the cost in rupees.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "13 5\n",
+        "output": "81\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-05",
+    "title": "Multiples Between",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count the positive multiples of B that are at most A.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "25 4\n",
+        "output": "6\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-06",
+    "title": "Grid Border",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A grid has A rows and B columns. Count cells on its outer border, counting each cell once.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4 6\n",
+        "output": "16\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-07",
+    "title": "Match Schedule",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "A teams each play every other team exactly B times. Count matches.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5 2\n",
+        "output": "20\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-08",
+    "title": "Savings Target",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "You save B rupees on day one and one more rupee each day thereafter. Find the first day your total savings reach or exceed A rupees.",
+    "inputFormat": "Two integers A and B.",
+    "constraints": "1 <= A, B <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "20 3\n",
+        "output": "5\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-09",
+    "title": "Alphabet Gaps",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count English letters absent from S.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "judge\n",
+        "output": "21\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-10",
+    "title": "Mirror Repairs",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Find the fewest single-character replacements needed to make S a palindrome.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "planet\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-11",
+    "title": "Typing Pauses",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count adjacent pairs of different letters in S.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "bookkeeper\n",
+        "output": "6\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-12",
+    "title": "Odd Frequencies",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count distinct letters occurring an odd number of times in S.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "coconut\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-13",
+    "title": "Longest Run",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Find the longest consecutive run of one letter in S. Print its length.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "mississippi\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-14",
+    "title": "Badge Printing",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Each badge needs the letters in the word team. Use each letter position in S at most once. Find the maximum badges you can print.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "metateam\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-15",
+    "title": "Adjacent Cancellation",
+    "topic": "Strings",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Read S from left to right. If the next letter matches the last retained letter, remove that last letter and discard the next letter. Otherwise append the next letter. Find the final length.",
+    "inputFormat": "One lowercase English word S.",
+    "constraints": "1 <= length of S <= 100000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "abbacdd\n",
+        "output": "1\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-16",
+    "title": "Peak Days",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count entries strictly greater than both immediate neighbours. Ignore the first and last entries.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "6\n2 5 4 6 6 1\n",
+        "output": "1\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-17",
+    "title": "Record Sales",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count days when sales exceed every earlier day. Count the first day as a record.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n3 3 7 5 8\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-18",
+    "title": "Equal Neighbours",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count adjacent pairs of equal values. Pairs may overlap.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 4 4 2 2\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-19",
+    "title": "Daily Changes",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Sum the absolute differences between consecutive readings.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n6 2 9 7\n",
+        "output": "13\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-20",
+    "title": "Missing Labels",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count integers between the smallest and largest values that are absent from the array.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n2 6 2 4\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-21",
+    "title": "Balanced Cut",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Count ways to split the array into two nonempty consecutive parts with equal sums.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n2 0 0 2\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-22",
+    "title": "Pairing Socks",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Each number is a sock colour. Find the maximum number of same-colour pairs using each sock at most once.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n3 3 2 3 2\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-23",
+    "title": "Queue Capacity",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Each entry is the number of arrivals at the start of a minute. One customer leaves at the end of each minute if anyone is waiting. Starting empty, find the largest queue size immediately after arrivals.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n3 0 2 1\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-24",
+    "title": "Alternating Parity",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Find the maximum length of a contiguous segment where adjacent values have different parity.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "6\n1 3 4 7 8 6\n",
+        "output": "4\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-25",
+    "title": "Distance to Zero",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Sum the distances in array positions from each entry to its nearest zero. Print -1 if no zero exists.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "6\n1 0 3 4 5 0\n",
+        "output": "5\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-26",
+    "title": "Two Couriers",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Assign each parcel to one of two couriers. Each entry is a parcel weight. Each courier must take a contiguous block and may take no parcels. Minimize the heavier load.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n3 8 2 6\n",
+        "output": "11\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-27",
+    "title": "Sorted Shelf",
+    "topic": "Dynamic Programming",
+    "tier": "Hard",
+    "difficulty": "Hard",
+    "statement": "Find the minimum number of entries that must change value to make the array nondecreasing. Each new value may be any integer from 0 to 1000.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 2 2 5 1\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-28",
+    "title": "Workshop Slots",
+    "topic": "Dynamic Programming",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Each entry gives the reward for one slot. Select any number of slots, with no adjacent selections. Find the maximum total reward.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n8 9 8 1\n",
+        "output": "16\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-29",
+    "title": "Stair Fees",
+    "topic": "Dynamic Programming",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Start before the first stair. Move one or two positions at a time until you reach the position just beyond the last stair. Pay the listed fee on each stair you land on. Minimize total fees.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n4 1 8 2\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt-chatgpt-30",
+    "title": "Box Packing",
+    "topic": "Greedy",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Each entry is an item weight. Pack items in order into boxes of capacity 1000. Find the minimum boxes needed. Each box holds a consecutive group of items.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 100000, 0 <= each integer <= 1000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "4\n600 500 400 200\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  }
+]
