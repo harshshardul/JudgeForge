@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added two 30-question TCS NQT practice banks for JudgeForge. Both load with public samples and accept separate grading overlays.
+- Added a 100-question Campus Monk TCS NQT practice bank with public samples.
 
 ## 1.0.0 — 2026-12-26
 
