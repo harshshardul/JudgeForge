@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added two 30-question TCS NQT practice banks for JudgeForge. Both load with public samples and accept separate grading overlays.
+
 ## 1.0.0 — 2026-12-26
 
 Initial release of JudgeForge for VS Code.

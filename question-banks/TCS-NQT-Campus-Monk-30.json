@@ -1,0 +1,542 @@
+[
+  {
+    "id": "nqt30-01",
+    "title": "Reverse a Number",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Reverse the decimal digits of N and discard leading zeros.",
+    "inputFormat": "One integer N.",
+    "constraints": "0 <= N <= 999999999",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "120\n",
+        "output": "21\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-02",
+    "title": "Palindrome Number",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Does the decimal representation of N read the same in both directions?",
+    "inputFormat": "One integer N.",
+    "constraints": "0 <= N <= 999999999",
+    "outputFormat": "Print YES if true or NO otherwise.",
+    "samples": [
+      {
+        "input": "120\n",
+        "output": "NO\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-03",
+    "title": "Armstrong Number",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Does N equal the sum of its digits each raised to the number of digits? Zero has one digit.",
+    "inputFormat": "One integer N.",
+    "constraints": "0 <= N <= 999999999",
+    "outputFormat": "Print YES if true or NO otherwise.",
+    "samples": [
+      {
+        "input": "120\n",
+        "output": "NO\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-04",
+    "title": "Primes in a Range",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Find all primes from L to R inclusive.",
+    "inputFormat": "Two integers L R.",
+    "constraints": "0 <= L <= R <= 100000",
+    "outputFormat": "Print primes in ascending order separated by spaces, or -1 if none.",
+    "samples": [
+      {
+        "input": "1 10\n",
+        "output": "2 3 5 7\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-05",
+    "title": "GCD and LCM",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Find the greatest common divisor and least common multiple of A and B. The LCM is zero if either is zero.",
+    "inputFormat": "Two integers A B.",
+    "constraints": "0 <= A,B <= 10^9, A+B > 0",
+    "outputFormat": "Print GCD then LCM separated by a space.",
+    "samples": [
+      {
+        "input": "12 18\n",
+        "output": "6 36\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-06",
+    "title": "Fibonacci Series",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Generate the first N Fibonacci numbers starting with 0 and 1. Each subsequent term is the sum of the preceding two.",
+    "inputFormat": "One integer N.",
+    "constraints": "1 <= N <= 93",
+    "outputFormat": "Print the terms separated by spaces.",
+    "samples": [
+      {
+        "input": "7\n",
+        "output": "0 1 1 2 3 5 8\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-07",
+    "title": "Second Largest Distinct",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Find the second largest distinct value.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print the value or NONE if fewer than two distinct values exist.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-08",
+    "title": "Vowels and Consonants",
+    "topic": "Strings",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Count vowels (a, e, i, o, u) and consonants.",
+    "inputFormat": "One lowercase English word.",
+    "constraints": "Length 1 to 10000.",
+    "outputFormat": "Print the vowel count then the consonant count separated by a space.",
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "3 3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-09",
+    "title": "Sum of Digits",
+    "topic": "Math",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Add the decimal digits of N.",
+    "inputFormat": "One integer N.",
+    "constraints": "0 <= N <= 999999999",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "120\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-10",
+    "title": "Remove Duplicates",
+    "topic": "Arrays",
+    "tier": "Easy",
+    "difficulty": "Easy",
+    "statement": "Keep only the first occurrence of each value, preserving order.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print the resulting integers separated by spaces.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "4 1 2 0\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-11",
+    "title": "Missing Number",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Exactly one number from 1 through N is absent. Find it.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N-1 distinct integers from 1 to N.",
+    "constraints": "2 <= N <= 10000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n2 5 1 4\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-12",
+    "title": "Move Zeros",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Move all zeros to the end while preserving the order of nonzero values.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print the resulting integers separated by spaces.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "4 1 4 2 0\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-13",
+    "title": "Rotate Right",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Rotate the array right by K positions, wrapping around.",
+    "inputFormat": "Line 1 contains N K. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100. 0 <= K <= 10^9",
+    "outputFormat": "Print the resulting integers separated by spaces.",
+    "samples": [
+      {
+        "input": "5 2\n1 2 3 4 5\n",
+        "output": "4 5 1 2 3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-14",
+    "title": "Anagrams",
+    "topic": "Strings",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Can the first word be rearranged to form the second?",
+    "inputFormat": "Two lowercase English words separated by a space.",
+    "constraints": "Each length 1 to 10000.",
+    "outputFormat": "Print YES if true or NO otherwise.",
+    "samples": [
+      {
+        "input": "listen silent\n",
+        "output": "YES\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-15",
+    "title": "First Unique Character",
+    "topic": "Strings",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Find the first character occurring exactly once.",
+    "inputFormat": "One lowercase English word.",
+    "constraints": "Length 1 to 10000.",
+    "outputFormat": "Print the character or -1 if none.",
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "b\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-16",
+    "title": "Element Frequencies",
+    "topic": "Hashing",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Count occurrences of each distinct value.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print one value and its count per line separated by a space, in ascending value order.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "0 1\n1 1\n2 1\n4 2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-17",
+    "title": "Pairs with Given Sum",
+    "topic": "Hashing",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Count index pairs i < j whose values sum to K. Count different indices separately.",
+    "inputFormat": "Line 1 contains N K. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100. -200 <= K <= 200",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5 6\n1 2 3 4 5\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-18",
+    "title": "Maximum Subarray Sum",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Find the largest sum of a nonempty contiguous subarray.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "11\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-19",
+    "title": "Array Leaders",
+    "topic": "Arrays",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "A leader is strictly greater than every value to its right. The last element is always a leader. List leaders in original order.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print the resulting integers separated by spaces.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "4 2 0\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-20",
+    "title": "Spiral Matrix",
+    "topic": "Matrix",
+    "tier": "Medium",
+    "difficulty": "Medium",
+    "statement": "Visit every cell clockwise in spiral order, starting at the top left and moving right first.",
+    "inputFormat": "Line 1 contains R C. The next R lines each contain C integers.",
+    "constraints": "1 <= R,C <= 100. Values from 1 to 10000.",
+    "outputFormat": "Print the resulting integers separated by spaces.",
+    "samples": [
+      {
+        "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "output": "1 2 3 6 9 8 7 4 5\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-21",
+    "title": "Longest Unique Substring",
+    "topic": "Strings",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Find the maximum length of a contiguous substring with no repeated character.",
+    "inputFormat": "One lowercase English word.",
+    "constraints": "Length 1 to 10000.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-22",
+    "title": "Maximum Window Sum",
+    "topic": "Sliding Window",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Find the maximum sum of exactly K consecutive elements.",
+    "inputFormat": "Line 1 contains N K. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100. 1 <= K <= N",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n",
+        "output": "12\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-23",
+    "title": "Subarrays with Given Sum",
+    "topic": "Hashing",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Count nonempty contiguous subarrays whose sum equals K.",
+    "inputFormat": "Line 1 contains N K. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100. -10000 <= K <= 10000",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5 6\n1 2 3 4 5\n",
+        "output": "1\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-24",
+    "title": "Merge Intervals",
+    "topic": "Sorting",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Merge overlapping closed intervals, including those sharing an endpoint.",
+    "inputFormat": "Line 1 contains N. Each of the next N lines contains a start and end time in minutes.",
+    "constraints": "1 <= N <= 10000. 0 <= start < end <= 100000.",
+    "outputFormat": "Print each merged interval as start end on its own line in ascending start order.",
+    "samples": [
+      {
+        "input": "3\n1 4\n7 9\n3 5\n",
+        "output": "1 5\n7 9\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-25",
+    "title": "Minimum Platforms",
+    "topic": "Sorting",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Each train occupies a platform from arrival through departure inclusive. Find the minimum number of platforms needed. An arrival at the same time as a departure needs another platform.",
+    "inputFormat": "Line 1 contains N. Each of the next N lines contains a start and end time in minutes.",
+    "constraints": "1 <= N <= 10000. 0 <= start < end <= 100000.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "3\n1 4\n7 9\n3 5\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-26",
+    "title": "Maximum Stock Profit",
+    "topic": "Greedy",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Prices are in chronological order. Find the maximum profit from at most one purchase followed by one sale on a later day. Return zero if no profit is possible.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from 0 to 100.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-27",
+    "title": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Find the maximum length of a strictly increasing subsequence. Elements may be skipped.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from -100 to 100.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-28",
+    "title": "Coin Change",
+    "topic": "Dynamic Programming",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Find the fewest coins needed to make exactly K using unlimited copies of each denomination.",
+    "inputFormat": "Line 1 contains N K. Line 2 contains N distinct denominations.",
+    "constraints": "1 <= N <= 50. 0 <= K <= 10000. Denominations from 1 to 10000.",
+    "outputFormat": "Print the minimum count or -1 if impossible.",
+    "samples": [
+      {
+        "input": "3 11\n1 2 5\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-29",
+    "title": "Minimum Jumps",
+    "topic": "Greedy",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Start at the first element. Each value gives the maximum number of positions you can jump forward from there. Find the fewest jumps to land on the last element.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from 0 to 100.",
+    "outputFormat": "Print the minimum count or -1 if unreachable.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "1\n"
+      }
+    ],
+    "sampleOnly": true
+  },
+  {
+    "id": "nqt30-30",
+    "title": "Trapping Rainwater",
+    "topic": "Arrays",
+    "tier": "Advanced",
+    "difficulty": "Advanced",
+    "statement": "Each value is the height of a bar of width one. Find the total units of water trapped between bars after rain.",
+    "inputFormat": "Line 1 contains N. Line 2 contains N integers.",
+    "constraints": "1 <= N <= 10000. Values from 0 to 100.",
+    "outputFormat": "Print one integer.",
+    "samples": [
+      {
+        "input": "5\n4 1 4 2 0\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true
+  }
+]
