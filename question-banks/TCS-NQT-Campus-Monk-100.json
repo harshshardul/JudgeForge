@@ -1,0 +1,2052 @@
+[
+  {
+    "id": "cm-001",
+    "title": "The Salary Table Printer",
+    "tier": "Ninja",
+    "topic": "Number Logic",
+    "difficulty": "Easy",
+    "statement": "Mike has started a new company and wants to print a salary table for his N employees. The salary of employee number i is computed as i × base_salary. The manager wants a neat table printed from employee 1 to N showing each employee’s number and their calculated salary.\nGiven N employees and a base salary B, print the salary of each employee from 1 to N.",
+    "constraints": "1 ≤ N ≤ 100\n1 ≤ B ≤ 10000\n",
+    "inputFormat": "First line  → Integer N\nSecond line → Integer B (base salary)\n",
+    "outputFormat": "N lines in format: \"Employee <i>: <i*B>\"\n",
+    "samples": [
+      {
+        "input": "4\n500\n",
+        "output": "Employee 1: 500\nEmployee 2: 1000\nEmployee 3: 1500\nEmployee 4: 2000\n"
+      },
+      {
+        "input": "3\n1000\n",
+        "output": "Employee 1: 1000\nEmployee 2: 2000\nEmployee 3: 3000\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-002",
+    "title": "The Table Arrangement (Party Seating)",
+    "tier": "Ninja",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement": "Mike has arranged a small party for the inauguration of his new startup. He has invited N employees indexed 1 to N. He wants to seat everyone at tables of size K (each table holds exactly K people). All employees must sit in index order continuously — employee 1 to K at table 1, K+1 to 2K at table 2, and so on. If the last table has fewer than K people, they still sit there.\nGiven N employees and table size K, print the table number for each employee.",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ K ≤ N\n",
+    "inputFormat": "First line  → Integer N\nSecond line → Integer K\n",
+    "outputFormat": "N lines in format: \"Employee <i> → Table <table_number>\"\n",
+    "samples": [
+      {
+        "input": "7\n3\n",
+        "output": "Employee 1 → Table 1\nEmployee 2 → Table 1\nEmployee 3 → Table 1\nEmployee 4 → Table 2\nEmployee 5 → Table 2\nEmployee 6 → Table 2\nEmployee 7 → Table 3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-003",
+    "title": "The Cyclically Rotated Array (Clockwise, First Element Fixed)",
+    "tier": "Ninja",
+    "topic": "Array",
+    "difficulty": "Easy ⭐ Frequently Repeated",
+    "statement": "Given an array Arr[] of N integers and a positive integer K. The task is to cyclically rotate the array clockwise by K positions. Important: Keep the first element of the array unaltered — it stays at index 0. Only elements from index 1 to N-1 are rotated.",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ K ≤ N\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\nThird line  → Integer K\n",
+    "outputFormat": "N space-separated integers after rotation\n",
+    "samples": [
+      {
+        "input": "5\n1 2 3 4 5\n2\n",
+        "output": "1 4 5 2 3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Original sub-array (index 1 to 4): 2 3 4 5 After clockwise rotation by 2: 4 5 2 3 First element stays: 1 Final: 1 4 5 2 3"
+  },
+  {
+    "id": "cm-004",
+    "title": "The Mining Camp Number System",
+    "tier": "Ninja",
+    "topic": "Number System",
+    "difficulty": "Easy",
+    "statement": "Workers at a mining camp use octal numbers for their inventory system (base 8). A new computer system uses decimal. The camp manager must convert all old octal inventory codes to decimal for the new system.\nGiven an octal number (as a string), convert it to its decimal equivalent and print it.",
+    "constraints": "Octal string length ≤ 10\nString contains only digits 0-7\n",
+    "inputFormat": "Single line → Octal number as string\n",
+    "outputFormat": "Single integer → Decimal equivalent\n",
+    "samples": [
+      {
+        "input": "17\n",
+        "output": "15\n"
+      },
+      {
+        "input": "144\n",
+        "output": "100\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "17 (octal) = 1×8¹ + 7×8⁰ = 8 + 7 = 15 ✅"
+  },
+  {
+    "id": "cm-005",
+    "title": "The Watermark Stamp Problem",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy ⭐ Actually Repeated in TCS Tests",
+    "statement": "A document printing company adds watermarks to every page. A watermark is a string W. The company receives a document string D and wants to check how many times the watermark W appears as a substring (overlapping also counts) in D.\nGiven strings D and W, count the total occurrences of W in D (including overlapping ones).",
+    "constraints": "1 ≤ len(D) ≤ 10^5\n1 ≤ len(W) ≤ len(D)\nBoth strings contain lowercase letters only\n",
+    "inputFormat": "First line  → String D (document)\nSecond line → String W (watermark)\n",
+    "outputFormat": "Single integer → Count of occurrences (including overlapping)\n",
+    "samples": [
+      {
+        "input": "aaaa\naa\n",
+        "output": "3\n"
+      },
+      {
+        "input": "abcabcabc\nabc\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "aa appears at positions 0, 1, 2 in aaaa → 3 times (overlapping counted)."
+  },
+  {
+    "id": "cm-006",
+    "title": "The Sports Score Tracker",
+    "tier": "Ninja",
+    "topic": "Conditional Logic",
+    "difficulty": "Easy",
+    "statement": "In a school sports competition, teams earn points based on outcomes:\nWin → +3 points\nDraw → +1 point\nLoss → 0 points\nGiven the results of N matches for a team (as W, D, or L), calculate their total points and determine their ranking category:\nPoints ≥ 20 → \"Champion\"\n10 ≤ Points < 20 → \"Qualifier\"\nPoints < 10 → \"Eliminated\"",
+    "constraints": "1 ≤ N ≤ 50\nEach result is W, D, or L\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated characters (W/D/L)\n",
+    "outputFormat": "First line  → \"Total Points: X\"\nSecond line → Category\n",
+    "samples": [
+      {
+        "input": "6\nW W D L W W\n",
+        "output": "Total Points: 13\nQualifier\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-007",
+    "title": "The Mixed Series Nth Term",
+    "tier": "Ninja",
+    "topic": "Series",
+    "difficulty": "Easy ⭐ Most Repeated TCS Question",
+    "statement": "During a science experiment, a researcher identified a special mixed series: 2, 1, 6, 2, 24, 6, 120, 24, 720, 120...\nOn closer inspection:\nOdd-positioned terms (1st, 3rd, 5th…) follow: 2!, 4!, 6!, 8!... (even factorials)\nEven-positioned terms (2nd, 4th, 6th…) follow: 1!, 2!, 3!, 4!... (sequential factorials, one behind)\nGiven N (1-indexed position), find the Nth term of this series.",
+    "constraints": "1 ≤ N ≤ 20\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "Single integer → Nth term\n",
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "24\n"
+      },
+      {
+        "input": "3\n",
+        "output": "6\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-008",
+    "title": "The Digit Reversal Banking System",
+    "tier": "Ninja",
+    "topic": "Number",
+    "difficulty": "Easy",
+    "statement": "A banking system generates new account numbers by reversing the digits of a customer’s national ID and then checking if the reversed number is divisible by a given K. If divisible, the account is “Approved”, otherwise “Pending”.\nGiven an ID number N and a divisor K, reverse N and check divisibility.",
+    "constraints": "1 ≤ N ≤ 10^9\n1 ≤ K ≤ 100\n",
+    "inputFormat": "First line  → Integer N (national ID)\nSecond line → Integer K\n",
+    "outputFormat": "First line  → Reversed number\nSecond line → \"Approved\" or \"Pending\"\n",
+    "samples": [
+      {
+        "input": "1234\n4\n",
+        "output": "4321\nApproved\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Reversed: 4321. 4321 % 4 = 1… Wait → 4320 / 4 = 1080, 4321 % 4 = 1 → Pending. (Note: exact output depends on remainder check — candidate implements logic)"
+  },
+  {
+    "id": "cm-009",
+    "title": "The Temperature Converter Station",
+    "tier": "Ninja",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement": "A global weather station receives temperature readings in Celsius from field sensors. The international reporting system requires temperatures in both Fahrenheit and Kelvin.\nFormulas:\nFahrenheit = (C × 9/5) + 32\nKelvin = C + 273.15\nGiven T temperatures in Celsius, print each converted to both Fahrenheit and Kelvin (rounded to 2 decimal places).",
+    "constraints": "1 ≤ T ≤ 100\n-273.15 ≤ C ≤ 1000\n",
+    "inputFormat": "First line  → Integer T\nNext T lines → Temperature in Celsius (float)\n",
+    "outputFormat": "T lines in format: \"C°C = F°F = K K\"\n",
+    "samples": [
+      {
+        "input": "2\n0\n100\n",
+        "output": "0°C = 32.00°F = 273.15 K\n100°C = 212.00°F = 373.15 K\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-010",
+    "title": "The Spy’s Caesar Cipher",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy",
+    "statement": "In World War II, spies encrypted messages using the Caesar Cipher — shifting every letter in the message by a fixed number K positions forward in the alphabet. Non-alphabet characters remain unchanged. The cipher is case-sensitive (lowercase stays lowercase, uppercase stays uppercase). Wrap around Z back to A.\nGiven a message string and shift value K, encode the message.",
+    "constraints": "1 ≤ len(message) ≤ 10^4\n0 ≤ K ≤ 25\n",
+    "inputFormat": "First line  → String (message)\nSecond line → Integer K (shift)\n",
+    "outputFormat": "Single line → Encrypted message\n",
+    "samples": [
+      {
+        "input": "Hello World\n3\n",
+        "output": "Khoor Zruog\n"
+      },
+      {
+        "input": "xyz\n2\n",
+        "output": "zab\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-011",
+    "title": "The Product of Non-Zero Elements",
+    "tier": "Ninja",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "statement": "A factory quality control system stores component measurements in an array. Some measurements are recorded as 0 due to sensor failures and are invalid. The quality manager wants the product of all non-zero measurements to compute a quality index.\nGiven an array of N integers, compute and print the product of all non-zero elements. If all are zero, print 0.",
+    "constraints": "1 ≤ N ≤ 100\n0 ≤ arr[i] ≤ 1000\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "Single integer → Product of non-zero elements\n",
+    "samples": [
+      {
+        "input": "6\n4 0 3 0 2 5\n",
+        "output": "120\n"
+      },
+      {
+        "input": "3\n0 0 0\n",
+        "output": "0\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-012",
+    "title": "The NGO Food Distribution",
+    "tier": "Ninja",
+    "topic": "Math/Logic",
+    "difficulty": "Easy",
+    "statement": "An NGO distributes food packets to poor children. They have F food packets and C children. They want to distribute packets equally and know how many packets each child gets and how many are leftover (remainder). If there are more packets than children, they distribute the rest to another village.\nGiven F packets and C children, find packets per child and leftovers.",
+    "constraints": "1 ≤ F ≤ 10^9\n1 ≤ C ≤ 10^6\n",
+    "inputFormat": "First line  → Integer F\nSecond line → Integer C\n",
+    "outputFormat": "First line  → \"Each child gets: X packets\"\nSecond line → \"Leftover packets: Y\"\n",
+    "samples": [
+      {
+        "input": "23\n4\n",
+        "output": "Each child gets: 5 packets\nLeftover packets: 3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-013",
+    "title": "The Train Schedule Conflict",
+    "tier": "Ninja",
+    "topic": "Logic",
+    "difficulty": "Easy",
+    "statement": "A railway system has N trains scheduled to depart. Each train has a departure time (in 24-hour format as integer, e.g., 1430 = 2:30 PM). Two trains have a conflict if they share the same departure time from the same platform. Given departure times of N trains, find how many unique departure times exist (to identify conflict-free slots).",
+    "constraints": "1 ≤ N ≤ 1000\n0 ≤ time ≤ 2359\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers (departure times)\n",
+    "outputFormat": "Single integer → Count of unique departure times\n",
+    "samples": [
+      {
+        "input": "6\n900 1000 900 1430 1000 1200\n",
+        "output": "4\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-014",
+    "title": "The Odd-Even Separator",
+    "tier": "Ninja",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "statement": "A data analyst at a survey company received N responses (integers). She wants to separate the odd and even responses — print all even numbers first (in original order), then all odd numbers (in original order). This helps her categorize results faster.",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ arr[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "First line  → Even numbers space-separated\nSecond line → Odd numbers space-separated\n(If no even/odd numbers, print \"None\" for that line)\n",
+    "samples": [
+      {
+        "input": "7\n3 6 1 8 4 7 2\n",
+        "output": "6 8 4 2\n3 1 7\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-015",
+    "title": "The School Bell Pattern",
+    "tier": "Ninja",
+    "topic": "Pattern",
+    "difficulty": "Easy",
+    "statement": "A school bell rings in a pattern that can be represented as an inverted triangle of stars. For N rows, the first row has N stars, the second has N-1, and so on down to 1 star. The pattern is left-aligned.",
+    "constraints": "1 ≤ N ≤ 50\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "N rows of stars as described\n",
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "* * * *\n* * *\n* *\n*\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-016",
+    "title": "The Maximum Repeat Character",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy",
+    "statement": "A cryptography professor analyzes letter frequency in ancient scripts to break codes. Given a string, she wants to find the character that appears the maximum number of times. If there’s a tie, return the character with the smaller ASCII value (alphabetically first).",
+    "constraints": "1 ≤ len(S) ≤ 10^5\nString contains only lowercase English letters\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "Single character → Most frequent character\n",
+    "samples": [
+      {
+        "input": "aabbccddaaa\n",
+        "output": "a\n"
+      },
+      {
+        "input": "abcabc\n",
+        "output": "a\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-017",
+    "title": "The Treasure Room Number",
+    "tier": "Ninja",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement": "In an ancient palace, the treasure room number is calculated by finding the sum of all prime numbers between 1 and N (inclusive). A historian needs to compute this to decode an old map.\nGiven N, find the sum of all prime numbers from 1 to N.",
+    "constraints": "1 ≤ N ≤ 10^6\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "Single integer → Sum of all primes ≤ N\n",
+    "samples": [
+      {
+        "input": "10\n",
+        "output": "17\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Primes ≤ 10: 2, 3, 5, 7 → Sum = 17 ✅"
+  },
+  {
+    "id": "cm-018",
+    "title": "The Assembly Line Counter",
+    "tier": "Ninja",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "statement": "An electronics factory uses an assembly line where items are labelled with integers. The quality inspector wants to know the count of items whose value is greater than the average of all items on the line.\nGiven an array of N item values, count how many are strictly greater than the average.",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ arr[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "Single integer → Count of items greater than average\n",
+    "samples": [
+      {
+        "input": "5\n10 20 30 40 50\n",
+        "output": "2\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Average = 30. Items > 30: {40, 50} → Count = 2"
+  },
+  {
+    "id": "cm-019",
+    "title": "The Palindrome Number Generator",
+    "tier": "Ninja",
+    "topic": "Number",
+    "difficulty": "Easy",
+    "statement": "A puzzle book has a chapter on palindrome numbers. The puzzle asks: given a range [A, B], list all palindrome numbers in that range. A number is a palindrome if it reads the same forward and backward.",
+    "constraints": "1 ≤ A ≤ B ≤ 10^6\n",
+    "inputFormat": "First line  → Integer A\nSecond line → Integer B\n",
+    "outputFormat": "All palindrome numbers between A and B, space-separated.\nIf none exist, print \"No Palindromes\"\n",
+    "samples": [
+      {
+        "input": "10\n30\n",
+        "output": "11 22\n"
+      },
+      {
+        "input": "100\n110\n",
+        "output": "101\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-020",
+    "title": "The Hexadecimal Mine Map",
+    "tier": "Ninja",
+    "topic": "Number System",
+    "difficulty": "Easy",
+    "statement": "Miners at a remote location use hexadecimal (base 16) maps. The surface team sends coordinates in decimal. The miners need to convert each decimal coordinate to its hexadecimal representation (uppercase letters A-F).\nGiven a decimal number N, convert it to hexadecimal.",
+    "constraints": "0 ≤ N ≤ 10^9\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "Uppercase hexadecimal string\n",
+    "samples": [
+      {
+        "input": "255\n",
+        "output": "FF\n"
+      },
+      {
+        "input": "16\n",
+        "output": "10\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-021",
+    "title": "The Duplicate Removal Machine",
+    "tier": "Ninja",
+    "topic": "String/Array",
+    "difficulty": "Easy",
+    "statement": "A data cleaning company processes input strings. Their machine removes all duplicate characters from a string while preserving the order of first occurrence. The output is a string with each character appearing only once in the order they first appeared.",
+    "constraints": "1 ≤ len(S) ≤ 10^5\nString contains lowercase letters only\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "Single line → String after removing duplicates\n",
+    "samples": [
+      {
+        "input": "programming\n",
+        "output": "progamin\n"
+      },
+      {
+        "input": "aabbccdd\n",
+        "output": "abcd\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-022",
+    "title": "The Fibonacci Check at the Border",
+    "tier": "Ninja",
+    "topic": "Number",
+    "difficulty": "Easy",
+    "statement": "At an international border, a security system flags a traveller if their passport number is a Fibonacci number. The border officer receives a number N and must quickly determine: is it a Fibonacci number?\nA Fibonacci number belongs to the sequence 0, 1, 1, 2, 3, 5, 8, 13…\nPrint \"Fibonacci\" or \"Not Fibonacci\".",
+    "constraints": "0 ≤ N ≤ 10^15\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "\"Fibonacci\" or \"Not Fibonacci\"\n",
+    "samples": [
+      {
+        "input": "13\n",
+        "output": "Fibonacci\n"
+      },
+      {
+        "input": "14\n",
+        "output": "Not Fibonacci\nHint: A number N is Fibonacci if and only if one or both of (5N²+4) or (5N²-4) is a perfect square."
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-023",
+    "title": "The Space Colony Habitat Zones",
+    "tier": "Ninja",
+    "topic": "Sorting",
+    "difficulty": "Easy",
+    "statement": "NASA is planning a space colony. They have N habitat zones, each with a capacity value. The colony planner wants to assign zones in ascending order of capacity to smaller families first. Sort the zone capacities in ascending order and print them.\nUse the Selection Sort algorithm (as specified by the colony’s legacy computer system).",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ capacity[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "N space-separated integers in ascending order\n",
+    "samples": [
+      {
+        "input": "5\n64 25 12 22 11\n",
+        "output": "11 12 22 25 64\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-024",
+    "title": "The Hospital Emergency Ward",
+    "tier": "Ninja",
+    "topic": "Conditional",
+    "difficulty": "Easy",
+    "statement": "A hospital emergency ward classifies patients based on their heart rate (BPM):\nBPM < 60 → \"Bradycardia\" (too slow)\n60 ≤ BPM ≤ 100 → \"Normal\"\nBPM > 100 → \"Tachycardia\" (too fast)\nAdditionally, if the patient is above 60 years old and their BPM is outside 60–100, mark them as \"High Risk\" in addition to their condition.\nGiven age and BPM, classify the patient.",
+    "constraints": "1 ≤ age ≤ 120\n1 ≤ BPM ≤ 300\n",
+    "inputFormat": "First line  → Integer age\nSecond line → Integer BPM\n",
+    "outputFormat": "Condition and risk level (if applicable)\n",
+    "samples": [
+      {
+        "input": "65\n45\n",
+        "output": "Bradycardia\nHigh Risk\n"
+      },
+      {
+        "input": "30\n80\n",
+        "output": "Normal\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-025",
+    "title": "The String Compression Challenge",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy",
+    "statement": "A communication system compresses strings by replacing consecutive repeated characters with the character followed by its count. For example, aaabbc becomes a3b2c1. If the compressed string is not shorter than the original, return the original string unchanged.",
+    "constraints": "1 ≤ len(S) ≤ 10^5\nString contains lowercase English letters\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "Compressed string or original if compression is not beneficial\n",
+    "samples": [
+      {
+        "input": "aaabbc\n",
+        "output": "a3b2c1\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "abc\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "abc compressed = a1b1c1 (length 6 > 3) → return original."
+  },
+  {
+    "id": "cm-026",
+    "title": "The Robot Grid Walk",
+    "tier": "Ninja",
+    "topic": "Simulation",
+    "difficulty": "Easy",
+    "statement": "A robot starts at position (0, 0) on an infinite grid. It receives a sequence of commands:\nN → move 1 step North (y+1)\nS → move 1 step South (y-1)\nE → move 1 step East (x+1)\nW → move 1 step West (x-1)\nAfter executing all commands, print the final position of the robot, and whether it has returned to origin.",
+    "constraints": "1 ≤ len(commands) ≤ 10^5\n",
+    "inputFormat": "Single line → Command string (e.g., NESW)\n",
+    "outputFormat": "First line  → \"Position: (x, y)\"\nSecond line → \"At Origin\" or \"Not At Origin\"\n",
+    "samples": [
+      {
+        "input": "NESW\n",
+        "output": "Position: (0, 0)\nAt Origin\n"
+      },
+      {
+        "input": "NNN\n",
+        "output": "Position: (0, 3)\nNot At Origin\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-027",
+    "title": "The Canteen Bill Splitter",
+    "tier": "Ninja",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement": "N friends go out for lunch at a canteen. The total bill is B rupees. They want to split it equally. However, the canteen uses a rule: each person pays the bill rounded up to the nearest integer (ceiling). Find the total amount collected and the extra amount collected over the original bill.",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ B ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N (friends)\nSecond line → Integer B (total bill)\n",
+    "outputFormat": "First line  → \"Each pays: X\"\nSecond line → \"Total collected: Y\"\nSecond line → \"Extra: Z\"\n",
+    "samples": [
+      {
+        "input": "3\n100\n",
+        "output": "Each pays: 34\nTotal collected: 102\nExtra: 2\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-028",
+    "title": "The Star Diamond Pattern",
+    "tier": "Ninja",
+    "topic": "Pattern",
+    "difficulty": "Easy",
+    "statement": "A textile designer creates fabric patterns programmatically. She wants to print a diamond pattern made of stars for N rows (N is always odd). The top half expands from 1 to N stars, the bottom half contracts from N-2 to 1 star. Each row is center-aligned (padded with spaces).",
+    "constraints": "1 ≤ N ≤ 19 (N is odd)\n",
+    "inputFormat": "Single line → Odd integer N\n",
+    "outputFormat": "Diamond pattern as described\n",
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "  *\n ***\n*****\n ***\n  *\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-029",
+    "title": "The Leap Year Festival Planner",
+    "tier": "Ninja",
+    "topic": "Conditional Logic",
+    "difficulty": "Easy",
+    "statement": "A cultural committee plans a special festival every leap year. They receive a list of years and must identify which ones are leap years to schedule the event.\nA leap year is:\nDivisible by 4\nBUT if divisible by 100, it must ALSO be divisible by 400\nGiven N years, print each year and whether it is a \"Leap Year\" or \"Not a Leap Year\".",
+    "constraints": "1 ≤ N ≤ 100\n1000 ≤ year ≤ 9999\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Year values\n",
+    "outputFormat": "N lines: \"YYYY: Leap Year\" or \"YYYY: Not a Leap Year\"\n",
+    "samples": [
+      {
+        "input": "3\n2000\n1900\n2024\n",
+        "output": "2000: Leap Year\n1900: Not a Leap Year\n2024: Leap Year\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-030",
+    "title": "The Number Swap Without Temp Variable",
+    "tier": "Ninja",
+    "topic": "Math/Bit",
+    "difficulty": "Easy",
+    "statement": "Two engineers at a hardware company argue about the most efficient way to swap values of two variables without using a temporary variable. They want a program to swap two integers A and B using either arithmetic or XOR-based swapping and print the values before and after.",
+    "constraints": "-10^9 ≤ A, B ≤ 10^9\n",
+    "inputFormat": "First line  → Integer A\nSecond line → Integer B\n",
+    "outputFormat": "\"Before: A=X B=Y\"\n\"After: A=Y B=X\"\n",
+    "samples": [
+      {
+        "input": "5\n10\n",
+        "output": "Before: A=5 B=10\nAfter: A=10 B=5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-031",
+    "title": "The Charity Odd Calculator",
+    "tier": "Ninja",
+    "topic": "Series",
+    "difficulty": "Easy",
+    "statement": "A charity organization donates money based on odd numbers. They donate to the Nth odd number in the sequence 1, 3, 5, 7, 9… The charity manager also wants the sum of first N odd numbers (which is always N²).\nGiven N, print the Nth odd number and the sum of the first N odd numbers.",
+    "constraints": "1 ≤ N ≤ 10^6\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "First line  → \"Nth Odd: X\"\nSecond line → \"Sum of first N odds: Y\"\n",
+    "samples": [
+      {
+        "input": "5\n",
+        "output": "Nth Odd: 9\nSum of first N odds: 25\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-032",
+    "title": "The String Rotation Check",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy",
+    "statement": "Two scientists are exchanging planetary coordinates encoded as strings. They discovered that their communication system sometimes rotates the string (circular shift). Given two strings S1 and S2, determine if S2 is a rotation of S1.\nA rotation of abcd can be bcda, cdab, dabc, etc.\nPrint \"Rotation\" or \"Not Rotation\".",
+    "constraints": "1 ≤ len(S1), len(S2) ≤ 10^5\n",
+    "inputFormat": "First line  → String S1\nSecond line → String S2\n",
+    "outputFormat": "\"Rotation\" or \"Not Rotation\"\n",
+    "samples": [
+      {
+        "input": "abcd\ncdab\n",
+        "output": "Rotation\n"
+      },
+      {
+        "input": "hello\nlloeh\n",
+        "output": "Not Rotation\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-033",
+    "title": "The Capital Letters Counter",
+    "tier": "Ninja",
+    "topic": "String",
+    "difficulty": "Easy",
+    "statement": "A proofreading software checks business letters for formatting. One rule is: capital letters should not be overused. The software counts the number of uppercase letters and if they are more than 40% of total alphabets, it prints a “Format Warning”, otherwise \"Format OK\".",
+    "constraints": "1 ≤ len(S) ≤ 10^5\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "First line  → \"Uppercase: X, Total Alphabets: Y\"\nSecond line → \"Format Warning\" or \"Format OK\"\n",
+    "samples": [
+      {
+        "input": "Hello WORLD how Are you\n",
+        "output": "Uppercase: 8, Total Alphabets: 17\nFormat Warning\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-034",
+    "title": "The Number Classification Machine",
+    "tier": "Ninja",
+    "topic": "Number Theory",
+    "difficulty": "Easy",
+    "statement": "A number classification machine at a research center classifies each number it receives as one of the following:\nPositive Even → \"PE\"\nPositive Odd → \"PO\"\nNegative Even → \"NE\"\nNegative Odd → \"NO\"\nZero → \"Z\"\nGiven T numbers, classify each one.",
+    "constraints": "1 ≤ T ≤ 100\n-10^6 ≤ num ≤ 10^6\n",
+    "inputFormat": "First line  → Integer T\nNext T lines → Each number\n",
+    "outputFormat": "T lines → Classification code for each number\n",
+    "samples": [
+      {
+        "input": "5\n4\n-3\n0\n-8\n7\n",
+        "output": "PE\nNO\nZ\nNE\nPO\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-035",
+    "title": "The Area Calculator Kiosk",
+    "tier": "Ninja",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "statement": "A construction kiosk allows workers to calculate the area of various shapes. Given a shape type and its dimensions, compute the area (round to 2 decimal places):\ncircle R → Area = π × R²\nrectangle L W → Area = L × W\ntriangle B H → Area = 0.5 × B × H\nUse π = 3.14159265",
+    "constraints": "Shape is one of: circle, rectangle, triangle\nAll dimensions are positive integers ≤ 10^4\n",
+    "inputFormat": "First line → Shape name\nNext line  → Dimensions (1 or 2 integers based on shape)\n",
+    "outputFormat": "\"Area: X.XX\"\n",
+    "samples": [
+      {
+        "input": "circle\n7\n",
+        "output": "Area: 153.94\n"
+      },
+      {
+        "input": "triangle\n10 5\n",
+        "output": "Area: 25.00\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-036",
+    "title": "The Linked List Reversal Engine",
+    "tier": "Digital",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "statement": "A data processing system stores a sequence of transaction amounts as a singly linked list. The system needs to reverse the order of transactions for end-of-day reconciliation. Write a program to reverse a singly linked list and print the reversed sequence.\nThe linked list is given as an array of N values; build the linked list internally, reverse it using pointer manipulation (not by just reversing the array), and print the result.",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ val[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers (linked list values head to tail)\n",
+    "outputFormat": "N space-separated integers (reversed linked list)\n",
+    "samples": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "5 4 3 2 1\n"
+      },
+      {
+        "input": "1\n42\n",
+        "output": "42\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-037",
+    "title": "The Balanced Bracket Security Check",
+    "tier": "Digital",
+    "topic": "Stack",
+    "difficulty": "Medium ⭐ Repeatedly Asked",
+    "statement": "A software security tool validates code syntax. One check is to verify that all brackets are balanced. A string with brackets (, ), {, }, [, ] is balanced if:\nEvery opening bracket has a corresponding closing bracket.\nBrackets are closed in the correct order.\nEmpty string is considered balanced.\nGiven a string, determine if brackets are balanced. Print \"Balanced\" or \"Not Balanced\".",
+    "constraints": "0 ≤ len(S) ≤ 10^5\nString contains only bracket characters\n",
+    "inputFormat": "Single line → Bracket string\n",
+    "outputFormat": "\"Balanced\" or \"Not Balanced\"\n",
+    "samples": [
+      {
+        "input": "{[()]}\n",
+        "output": "Balanced\n"
+      },
+      {
+        "input": "{[(])}\n",
+        "output": "Not Balanced\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-038",
+    "title": "The Wildcard Pattern Matcher",
+    "tier": "Digital",
+    "topic": "String/DP",
+    "difficulty": "Medium ⭐ Actual TCS Repeated",
+    "statement": "A text search engine allows wildcard pattern matching. The wildcard character ? matches exactly one character, and * matches any sequence of characters (including empty). Given a text string T and a pattern string P, check if P matches T completely.\nPrint \"Match\" or \"No Match\".",
+    "constraints": "1 ≤ len(T) ≤ 1000\n1 ≤ len(P) ≤ 1000\n",
+    "inputFormat": "First line  → Text string T\nSecond line → Pattern string P\n",
+    "outputFormat": "\"Match\" or \"No Match\"\n",
+    "samples": [
+      {
+        "input": "aab\n*b\n",
+        "output": "Match\n"
+      },
+      {
+        "input": "hello\nhe?lo\n",
+        "output": "Match\n"
+      },
+      {
+        "input": "hello\nh*rld\n",
+        "output": "No Match\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-039",
+    "title": "The Inventory Merge Sort",
+    "tier": "Digital",
+    "topic": "Sorting",
+    "difficulty": "Medium",
+    "statement": "A large e-commerce company has two sorted inventory lists from two different warehouses, each sorted in ascending order by product ID. The central system needs to merge them into one sorted list efficiently (Merge Sort merge step — O(n+m) time) for unified inventory management.",
+    "constraints": "1 ≤ N, M ≤ 10^5\n1 ≤ product_id ≤ 10^9\n",
+    "inputFormat": "First line  → Integer N (size of list 1)\nSecond line → N space-separated integers (sorted)\nThird line  → Integer M (size of list 2)\nFourth line → M space-separated integers (sorted)\n",
+    "outputFormat": "(N+M) space-separated integers in sorted ascending order\n",
+    "samples": [
+      {
+        "input": "4\n1 3 5 7\n4\n2 4 6 8\n",
+        "output": "1 2 3 4 5 6 7 8\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-040",
+    "title": "The Network Queue Simulation",
+    "tier": "Digital",
+    "topic": "Queue/Stack",
+    "difficulty": "Medium",
+    "statement": "A network router processes data packets using a queue (FIFO). The system receives a sequence of operations:\nENQUEUE X → Add packet with value X to the queue\nDEQUEUE → Remove and print the front packet\nPEEK → Print the front without removing\nSIZE → Print current size of queue\nISEMPTY → Print \"Empty\" or \"Not Empty\"\nSimulate the queue operations and produce the output.",
+    "constraints": "1 ≤ operations ≤ 10^4\n1 ≤ X ≤ 10^6\nNo DEQUEUE/PEEK on empty queue\n",
+    "inputFormat": "First line  → Integer Q (number of operations)\nNext Q lines → Each operation\n",
+    "outputFormat": "Output for DEQUEUE, PEEK, SIZE, ISEMPTY operations (one per line)\n",
+    "samples": [
+      {
+        "input": "6\nENQUEUE 10\nENQUEUE 20\nPEEK\nDEQUEUE\nSIZE\nISEMPTY\n",
+        "output": "10\n10\n1\nNot Empty\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-041",
+    "title": "The Hospital Appointment BFS Scheduler",
+    "tier": "Digital",
+    "topic": "Graph/BFS",
+    "difficulty": "Medium",
+    "statement": "A large hospital has departments connected by corridors. Given a graph of department connections, a patient starts at department 1 and wants to visit all reachable departments using BFS (shortest hop-count order). Print the BFS traversal order starting from node 1.",
+    "constraints": "1 ≤ N ≤ 100 (departments)\n0 ≤ E ≤ N*(N-1)/2 (corridors, undirected)\nGraph may not be fully connected\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Two integers U V (undirected edge)\n",
+    "outputFormat": "BFS traversal order starting from node 1, space-separated\n",
+    "samples": [
+      {
+        "input": "6 5\n1 2\n1 3\n2 4\n3 5\n4 6\n",
+        "output": "1 2 3 4 5 6\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-042",
+    "title": "The IT Department Binary Tree Level Order",
+    "tier": "Digital",
+    "topic": "Tree/BFS",
+    "difficulty": "Medium",
+    "statement": "An IT department stores employee hierarchy as a binary tree, where the root is the CEO. The HR team needs a level-order traversal (BFS) of this tree to generate a company org-chart floor-by-floor.\nGiven a binary tree via array representation (1-indexed, left child = 2i, right child = 2i+1, -1 means null), print the level-order traversal.",
+    "constraints": "1 ≤ N ≤ 10^3\n-1 represents null node\n",
+    "inputFormat": "First line  → Integer N (number of nodes in array)\nSecond line → N space-separated integers (tree array, -1 = null)\n",
+    "outputFormat": "Level-order traversal values (skip -1 nodes), space-separated\n",
+    "samples": [
+      {
+        "input": "7\n1 2 3 4 5 6 7\n",
+        "output": "1 2 3 4 5 6 7\n"
+      },
+      {
+        "input": "7\n1 2 3 -1 4 5 -1\n",
+        "output": "1 2 3 4 5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-043",
+    "title": "The Coin Change Minimum",
+    "tier": "Digital",
+    "topic": "DP",
+    "difficulty": "Medium",
+    "statement": "A cashier at a store wants to give back change of amount A using the minimum number of coins. The store has infinite supply of coins of given denominations. If it is not possible to make exact change, print -1.",
+    "constraints": "1 ≤ number of denominations ≤ 20\n1 ≤ denomination[i] ≤ 1000\n1 ≤ A ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N (number of denominations)\nSecond line → N space-separated coin values\nThird line  → Integer A (amount)\n",
+    "outputFormat": "Single integer → Minimum coins needed, or -1 if impossible\n",
+    "samples": [
+      {
+        "input": "3\n1 5 10\n27\n",
+        "output": "4\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "27 = 10 + 10 + 5 + 1 + 1 → Wait, 10+10+5+1+1=27 → 5 coins. Optimal: 10+10+5+1+1=27 → min check: 10+10+7 → 10+10+5+1+1 = 5 coins (candidates compute optimal)"
+  },
+  {
+    "id": "cm-044",
+    "title": "The Drone Delivery Graph DFS",
+    "tier": "Digital",
+    "topic": "Graph/DFS",
+    "difficulty": "Medium",
+    "statement": "A drone delivery company maps delivery zones as a directed graph. The central hub (node 1) needs to reach all delivery zones. Using DFS, determine the order drones would explore each zone. Also check if all zones are reachable from node 1; if not, print the unreachable zones.",
+    "constraints": "1 ≤ N ≤ 100\n0 ≤ E ≤ N*(N-1)\nDirected graph\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Two integers U V (directed edge U → V)\n",
+    "outputFormat": "First line  → \"DFS: \" followed by DFS order space-separated\nSecond line → \"Unreachable: \" followed by unreachable nodes, or \"All Reachable\"\n",
+    "samples": [
+      {
+        "input": "5 4\n1 2\n1 3\n2 4\n3 5\n",
+        "output": "DFS: 1 2 4 3 5\nAll Reachable\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-045",
+    "title": "The Longest Common Subsequence Archive",
+    "tier": "Digital",
+    "topic": "DP",
+    "difficulty": "Medium–Hard",
+    "statement": "Two historians are analyzing ancient texts. They want to find the Longest Common Subsequence (LCS) between two texts (strings) — the longest sequence of characters that appears in both strings in the same order (not necessarily contiguous).\nGiven two strings, print the length of their LCS.",
+    "constraints": "1 ≤ len(S1) ≤ 1000\n1 ≤ len(S2) ≤ 1000\n",
+    "inputFormat": "First line  → String S1\nSecond line → String S2\n",
+    "outputFormat": "Single integer → Length of LCS\n",
+    "samples": [
+      {
+        "input": "ABCBDAB\nBDCABA\n",
+        "output": "4\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "LCS is BCBA or BDAB, length = 4 ✅"
+  },
+  {
+    "id": "cm-046",
+    "title": "The Matrix Diagonal Sum",
+    "tier": "Digital",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "statement": "A data analyst is studying a square matrix of N×N values. She wants to find the sum of both diagonals (primary and secondary), but if N is odd, the center element should be counted only once (not twice).",
+    "constraints": "1 ≤ N ≤ 100\n1 ≤ matrix[i][j] ≤ 10^6\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → N space-separated integers per row\n",
+    "outputFormat": "Single integer → Sum of both diagonals (center counted once)\n",
+    "samples": [
+      {
+        "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "output": "25\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Primary diagonal: 1+5+9=15. Secondary: 3+5+7=15. Center (5) counted twice → 15+15-5=25 ✅"
+  },
+  {
+    "id": "cm-047",
+    "title": "The Jump Game Solution",
+    "tier": "Digital",
+    "topic": "Greedy/DP",
+    "difficulty": "Medium",
+    "statement": "A video game character is positioned at index 0 of an array. Each element represents the maximum jump length from that position. The character wants to reach the last index. Determine if it is possible to reach the last index.\nPrint \"Can Reach\" or \"Cannot Reach\".",
+    "constraints": "1 ≤ N ≤ 10^4\n0 ≤ arr[i] ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "\"Can Reach\" or \"Cannot Reach\"\n",
+    "samples": [
+      {
+        "input": "6\n2 3 1 1 4 0\n",
+        "output": "Can Reach\n"
+      },
+      {
+        "input": "6\n3 2 1 0 4 0\n",
+        "output": "Cannot Reach\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-048",
+    "title": "The Student Distribution Problem (Combinatorics)",
+    "tier": "Digital",
+    "topic": "Math/Combinatorics",
+    "difficulty": "Hard",
+    "statement": "A teacher wants to distribute N students equally into R classrooms. The number of ways to arrange students in classrooms (where arrangement within classroom matters) is calculated using a multinomial coefficient. Compute the number of ways modulo 10^9+7.\nGiven R rooms and N students, find the count of arrangements where students are distributed as equally as possible (some rooms get floor(N/R) students, others get ceil(N/R)).",
+    "constraints": "1 ≤ R ≤ N ≤ 10^6\n",
+    "inputFormat": "First line  → Integer T (test cases)\nNext T lines → Two integers R N\n",
+    "outputFormat": "T lines → Answer for each test case modulo 10^9+7\n",
+    "samples": [
+      {
+        "input": "2\n3 6\n2 5\n",
+        "output": "90\n20\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-049",
+    "title": "The Smart City Traffic Signal",
+    "tier": "Digital",
+    "topic": "Graph/Shortest Path",
+    "difficulty": "Medium–Hard",
+    "statement": "A smart city has N intersections and M roads. Each road has a travel time (weight). An ambulance at intersection S needs the shortest time to reach the hospital at intersection D (Dijkstra’s Algorithm).",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ M ≤ 10^4\n1 ≤ weight ≤ 10^4\n1 ≤ S, D ≤ N\n",
+    "inputFormat": "First line  → Two integers N M\nNext M lines → Three integers U V W (edge from U to V with weight W, undirected)\nLast line   → Two integers S D\n",
+    "outputFormat": "Single integer → Shortest time from S to D, or -1 if unreachable\n",
+    "samples": [
+      {
+        "input": "4 4\n1 2 10\n1 3 5\n3 2 3\n2 4 1\n1 4\n",
+        "output": "9\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Path 1→3→2→4: 5+3+1 = 9 (shorter than 1→2→4: 10+1=11) ✅"
+  },
+  {
+    "id": "cm-050",
+    "title": "The Anagram Grouper",
+    "tier": "Digital",
+    "topic": "String/HashMap",
+    "difficulty": "Medium",
+    "statement": "A linguistics researcher has a list of N words. She wants to group all anagrams together and print each group on a separate line (words within a group separated by spaces, groups in order of first occurrence).",
+    "constraints": "1 ≤ N ≤ 10^4\n1 ≤ len(word) ≤ 100\nWords are lowercase\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated words\n",
+    "outputFormat": "Each group of anagrams on a separate line\n",
+    "samples": [
+      {
+        "input": "6\neat tea tan ate nat bat\n",
+        "output": "eat tea ate\ntan nat\nbat\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-051",
+    "title": "The Rectangle Overlap Detector",
+    "tier": "Digital",
+    "topic": "Geometry",
+    "difficulty": "Medium",
+    "statement": "A GIS software system detects if two land plots (rectangles) overlap. Each rectangle is defined by its bottom-left (x1, y1) and top-right (x2, y2) coordinates. Two rectangles overlap if their intersection has positive area (touching at boundary only is NOT overlap).\nPrint \"Overlap\" or \"No Overlap\".",
+    "constraints": "-10^4 ≤ coordinates ≤ 10^4\n",
+    "inputFormat": "First line  → x1 y1 x2 y2 (Rectangle 1)\nSecond line → x3 y3 x4 y4 (Rectangle 2)\n",
+    "outputFormat": "\"Overlap\" or \"No Overlap\"\n",
+    "samples": [
+      {
+        "input": "0 0 4 4\n2 2 6 6\n",
+        "output": "Overlap\n"
+      },
+      {
+        "input": "0 0 2 2\n3 3 5 5\n",
+        "output": "No Overlap\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-052",
+    "title": "The Word Ladder Distance",
+    "tier": "Digital",
+    "topic": "BFS/Graph",
+    "difficulty": "Hard",
+    "statement": "In a word transformation game, a player must transform word BEGIN to word TARGET by changing exactly one letter at a time, where each intermediate word must exist in a given dictionary. Find the minimum number of steps (transformations) needed. If impossible, print 0.",
+    "constraints": "2 ≤ word length ≤ 5 (all words same length)\n1 ≤ dictionary size ≤ 500\n",
+    "inputFormat": "First line  → String BEGIN\nSecond line → String TARGET\nThird line  → Integer N (dictionary size)\nNext N lines → Dictionary words (one per line)\n",
+    "outputFormat": "Single integer → Minimum transformations (or 0 if impossible)\n",
+    "samples": [
+      {
+        "input": "hit\ncog\n6\nhot\ndot\ndog\nlot\nlog\ncog\n",
+        "output": "5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "hit → hot → dot → dog → cog (5 steps) ✅"
+  },
+  {
+    "id": "cm-053",
+    "title": "The Largest Rectangle in Histogram",
+    "tier": "Digital",
+    "topic": "Stack",
+    "difficulty": "Hard",
+    "statement": "An architect is analyzing a city skyline represented as a histogram (bar chart) where each bar has width 1 and a given height. She wants to find the area of the largest rectangle that can be formed within the histogram bars.",
+    "constraints": "1 ≤ N ≤ 10^5\n0 ≤ height[i] ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers (bar heights)\n",
+    "outputFormat": "Single integer → Maximum rectangle area\n",
+    "samples": [
+      {
+        "input": "6\n2 1 5 6 2 3\n",
+        "output": "10\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Bars of height 5 and 6 form a rectangle of area 10 ✅"
+  },
+  {
+    "id": "cm-054",
+    "title": "The Network Infection Spread (BFS Levels)",
+    "tier": "Digital",
+    "topic": "BFS/Graph",
+    "difficulty": "Medium",
+    "statement": "A cybersecurity analyst is simulating a virus spread through N computers (nodes 1 to N) connected by a network graph. The virus starts at node 1 at time 0. Every second, it infects all directly connected uninfected computers simultaneously. Find the time taken to infect all computers, and if any computer is unreachable, print its list.",
+    "constraints": "1 ≤ N ≤ 1000\nUndirected graph\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Two integers U V (undirected edge)\n",
+    "outputFormat": "First line  → \"Infection Time: T seconds\"\nSecond line → \"Unreachable: X Y Z\" or \"All Infected\"\n",
+    "samples": [
+      {
+        "input": "5 4\n1 2\n1 3\n2 4\n3 5\n",
+        "output": "Infection Time: 2 seconds\nAll Infected\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-055",
+    "title": "The Maximum Path Sum in Binary Tree",
+    "tier": "Digital",
+    "topic": "Tree/DFS",
+    "difficulty": "Hard",
+    "statement": "A financial planning company represents investment plans as a binary tree where each node holds a profit/loss value (can be negative). An analyst wants to find the maximum path sum — the maximum sum achievable along any path from any node to any node (path must go through connected nodes, can start/end anywhere).",
+    "constraints": "1 ≤ N ≤ 10^4\n-10^4 ≤ node_val ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers (tree in level-order, -1 = null)\n",
+    "outputFormat": "Single integer → Maximum path sum\n",
+    "samples": [
+      {
+        "input": "5\n-10 9 20 -1 -1 15 7\n",
+        "output": "42\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Path: 15 → 20 → 7 = 42 ✅"
+  },
+  {
+    "id": "cm-056",
+    "title": "The Minimum Spanning Tree Cost",
+    "tier": "Digital",
+    "topic": "Graph/MST",
+    "difficulty": "Hard",
+    "statement": "A telecom company wants to lay fibre cables connecting N cities with minimum total cable length. Given the cost of laying cable between each pair of cities, find the Minimum Spanning Tree cost using Kruskal’s or Prim’s algorithm.",
+    "constraints": "2 ≤ N ≤ 500\nWeighted undirected connected graph\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Three integers U V W (edge with weight)\n",
+    "outputFormat": "Single integer → Total MST cost\n",
+    "samples": [
+      {
+        "input": "4 5\n1 2 10\n1 3 6\n1 4 5\n2 4 15\n3 4 4\n",
+        "output": "19\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "MST edges: 3-4(4) + 1-4(5) + 1-2(10) = 19 ✅"
+  },
+  {
+    "id": "cm-057",
+    "title": "The Palindrome Partitioning Count",
+    "tier": "Digital",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement": "A data encoding system partitions a string into substrings where every substring is a palindrome. The system wants to know the minimum number of cuts needed to partition a given string S such that every resulting substring is a palindrome.",
+    "constraints": "1 ≤ len(S) ≤ 1000\nString contains lowercase letters\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "Single integer → Minimum number of cuts\n",
+    "samples": [
+      {
+        "input": "aab\n",
+        "output": "1\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "aab → aa | b (1 cut) ✅"
+  },
+  {
+    "id": "cm-058",
+    "title": "The Topological Sort Curriculum",
+    "tier": "Digital",
+    "topic": "Graph/DAG",
+    "difficulty": "Medium–Hard",
+    "statement": "A university curriculum has N courses. Some courses have prerequisites. Given a list of prerequisite pairs (A, B meaning A must be taken before B), produce a valid course order using Topological Sort. If there’s a cycle (impossible to complete all courses), print \"Impossible\".",
+    "constraints": "1 ≤ N ≤ 100\nDirected acyclic graph (or cyclic — candidate must detect)\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Two integers A B (A is prerequisite of B)\n",
+    "outputFormat": "Space-separated topological order, or \"Impossible\"\n",
+    "samples": [
+      {
+        "input": "4 3\n1 2\n1 3\n3 4\n",
+        "output": "1 3 4 2\n(Any valid topological order is accepted)"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-059",
+    "title": "The Flood Fill Algorithm",
+    "tier": "Digital",
+    "topic": "Graph/DFS",
+    "difficulty": "Medium",
+    "statement": "A paint application has a canvas represented as an N×M grid of integers (colors). A user clicks on cell (SR, SC) and selects a new color NC. The flood fill operation changes the color of the clicked cell and all adjacent (4-directional) cells with the same original color to the new color — recursively.\nPrint the grid after flood fill.",
+    "constraints": "1 ≤ N, M ≤ 50\n0 ≤ color ≤ 100\n",
+    "inputFormat": "First line  → Two integers N M\nNext N lines → M space-separated integers (grid)\nNext line   → Three integers SR SC NC\n",
+    "outputFormat": "N lines of M space-separated integers (modified grid)\n",
+    "samples": [
+      {
+        "input": "3 3\n1 1 1\n1 1 0\n1 0 0\n1 1 2\n",
+        "output": "2 2 2\n2 2 0\n2 0 0\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-060",
+    "title": "The Sliding Window Maximum",
+    "tier": "Digital",
+    "topic": "Deque",
+    "difficulty": "Hard",
+    "statement": "A financial analyst tracks stock prices over N days. She uses a sliding window of size K to find the maximum price in each window as it moves from left to right across the data. Efficient O(n) solution is expected (use deque).",
+    "constraints": "1 ≤ K ≤ N ≤ 10^5\n1 ≤ price[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Two integers N K\nSecond line → N space-separated integers (prices)\n",
+    "outputFormat": "(N-K+1) space-separated integers → Max of each window\n",
+    "samples": [
+      {
+        "input": "8 3\n1 3 -1 -3 5 3 6 7\n",
+        "output": "3 3 5 5 6 7\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-061",
+    "title": "The Matrix Chain Multiplication Order",
+    "tier": "Digital",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement": "A computer graphics system needs to multiply a chain of N matrices. The order of multiplication affects the total number of scalar multiplications needed. Given the dimensions of N matrices (as an array where matrix i has dimensions arr[i-1] × arr[i]), find the minimum number of scalar multiplications needed.",
+    "constraints": "2 ≤ N ≤ 100\n1 ≤ arr[i] ≤ 100\n",
+    "inputFormat": "First line  → Integer N (number of matrices)\nSecond line → (N+1) space-separated integers (dimension array)\n",
+    "outputFormat": "Single integer → Minimum scalar multiplications\n",
+    "samples": [
+      {
+        "input": "3\n40 20 30 10\n",
+        "output": "26000\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-062",
+    "title": "The Rat in a Maze Pathfinder",
+    "tier": "Digital",
+    "topic": "Backtracking",
+    "difficulty": "Medium–Hard",
+    "statement": "A lab rat starts at the top-left corner of an N×N maze (cell 0,0) and needs to reach the bottom-right corner (N-1, N-1). The maze is represented as a 2D grid where 1 = open path and 0 = wall. The rat can move Down (D) or Right (R) only. Print all valid paths in lexicographic order. If no path exists, print \"No Path\".",
+    "constraints": "2 ≤ N ≤ 10\nmaze[i][j] ∈ {0, 1}\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → N space-separated integers (maze row)\n",
+    "outputFormat": "All valid paths as strings of D/R characters, one per line\n",
+    "samples": [
+      {
+        "input": "4\n1 0 0 0\n1 1 0 1\n1 1 0 0\n0 1 1 1\n",
+        "output": "DDRDRR\nDDRRD\n(exact output depends on direction rules — candidates compute)"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-063",
+    "title": "The N-Queen Placement",
+    "tier": "Digital",
+    "topic": "Backtracking",
+    "difficulty": "Hard",
+    "statement": "The classic N-Queens problem: Place N queens on an N×N chessboard such that no two queens attack each other (no two in same row, column, or diagonal). Print the total number of distinct solutions.",
+    "constraints": "1 ≤ N ≤ 12\n",
+    "inputFormat": "Single line → Integer N\n",
+    "outputFormat": "Single integer → Number of distinct solutions\n",
+    "samples": [
+      {
+        "input": "4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "8\n",
+        "output": "92\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-064",
+    "title": "The Trie-Based Autocomplete",
+    "tier": "Digital",
+    "topic": "Trie",
+    "difficulty": "Hard",
+    "statement": "A search engine builds an autocomplete system using a Trie data structure. Given a dictionary of N words, and Q prefix queries, for each query print all words in the dictionary that start with that prefix. If no words match, print \"No Suggestions\". Words should be printed in lexicographic order.",
+    "constraints": "1 ≤ N ≤ 1000\n1 ≤ Q ≤ 100\nAll strings contain lowercase letters\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Dictionary words\nNext line   → Integer Q\nNext Q lines → Prefix queries\n",
+    "outputFormat": "For each query: matching words comma-separated, or \"No Suggestions\"\n",
+    "samples": [
+      {
+        "input": "5\napple\napp\napplication\napt\nbat\n2\napp\nba\n",
+        "output": "app,apple,application\nbat\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-065",
+    "title": "The Subarray Product Less Than K",
+    "tier": "Digital",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "statement": "A factory’s production line records daily output. A quality supervisor wants to know how many contiguous subarrays have a product strictly less than K. Each element is a positive integer.",
+    "constraints": "1 ≤ N ≤ 3 × 10^4\n1 ≤ arr[i] ≤ 1000\n0 < K ≤ 10^6\n",
+    "inputFormat": "First line  → Two integers N K\nSecond line → N space-separated positive integers\n",
+    "outputFormat": "Single integer → Count of subarrays with product < K\n",
+    "samples": [
+      {
+        "input": "4 100\n10 5 2 6\n",
+        "output": "8\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-066",
+    "title": "The Serialize and Deserialize Binary Tree",
+    "tier": "Digital",
+    "topic": "Tree",
+    "difficulty": "Hard",
+    "statement": "A cloud backup system serializes binary trees to strings for storage and deserializes them back. Serialize a binary tree to a comma-separated string (use \"null\" for missing nodes, level-order). Then deserialize back and print in-order traversal to verify correctness.",
+    "constraints": "0 ≤ N ≤ 100 nodes\n-1000 ≤ node_val ≤ 1000\n",
+    "inputFormat": "First line  → Comma-separated serialized tree (level-order, \"null\" for empty)\n",
+    "outputFormat": "First line  → Serialized string (as-is)\nSecond line → In-order traversal of deserialized tree\n",
+    "samples": [
+      {
+        "input": "1,2,3,null,null,4,5\n",
+        "output": "1,2,3,null,null,4,5\n2 1 4 3 5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-067",
+    "title": "The Prison Break Grid",
+    "tier": "Digital",
+    "topic": "BFS/Grid",
+    "difficulty": "Medium",
+    "statement": "A prisoner is trapped in an N×M grid cell (SR, SC) and needs to reach the exit at (ER, EC). The grid has walls (#) and open cells (.). The prisoner can move in 4 directions (Up, Down, Left, Right). Find the minimum steps to escape, or print -1 if impossible.",
+    "constraints": "1 ≤ N, M ≤ 200\n",
+    "inputFormat": "First line  → Two integers N M\nNext N lines → Grid rows (each character is . or #)\nNext line   → SR SC ER EC (start and end positions, 0-indexed)\n",
+    "outputFormat": "Single integer → Minimum steps, or -1\n",
+    "samples": [
+      {
+        "input": "5 5\n. . . . .\n. # # # .\n. . . # .\n# # . # .\n. . . . .\n0 0 4 4\n",
+        "output": "8\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-068",
+    "title": "The Alien Dictionary Order",
+    "tier": "Digital",
+    "topic": "Topological Sort",
+    "difficulty": "Hard",
+    "statement": "Scientists discover an alien civilization’s dictionary. The dictionary is sorted in the alien language’s own alphabetical order. Given a sorted list of alien words, deduce the order of letters in the alien alphabet (topological sort on characters). If the order is ambiguous, output any valid order. If it is impossible (cycle), print \"Invalid Dictionary\".",
+    "constraints": "2 ≤ N ≤ 100 words\nAll characters are lowercase English letters\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Alien words in sorted order\n",
+    "outputFormat": "String → Deduced letter ordering, or \"Invalid Dictionary\"\n",
+    "samples": [
+      {
+        "input": "4\nbaa\nabcd\nabca\ncab\n",
+        "output": "bdac\n(Any valid topological order)"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-069",
+    "title": "The Sudoku Validator",
+    "tier": "Digital",
+    "topic": "Matrix/Logic",
+    "difficulty": "Medium",
+    "statement": "A puzzle verification system checks submitted 9×9 Sudoku boards. A filled Sudoku board is valid if:\nEach row contains digits 1–9 with no repetition\nEach column contains digits 1–9 with no repetition\nEach of the 9 3×3 sub-boxes contains digits 1–9 with no repetition\nPrint \"Valid Sudoku\" or \"Invalid Sudoku\".",
+    "constraints": "Exactly 9 rows and 9 columns\nAll values are integers 1–9\n",
+    "inputFormat": "9 lines → 9 space-separated integers per line\n",
+    "outputFormat": "\"Valid Sudoku\" or \"Invalid Sudoku\"\n",
+    "samples": [
+      {
+        "input": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9\n",
+        "output": "Valid Sudoku\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-070",
+    "title": "The Knapsack Decision",
+    "tier": "Digital",
+    "topic": "DP/Greedy",
+    "difficulty": "Medium–Hard",
+    "statement": "A thief is robbing a jewellery shop and can carry a bag of maximum weight capacity W. There are N items, each with a weight and a value. The thief wants to maximize the total value without exceeding W. Items cannot be split (0/1 Knapsack).",
+    "constraints": "1 ≤ N ≤ 100\n1 ≤ W ≤ 1000\n1 ≤ weight[i] ≤ W\n1 ≤ value[i] ≤ 10^4\n",
+    "inputFormat": "First line  → Two integers N W\nNext N lines → Two integers weight value\n",
+    "outputFormat": "Single integer → Maximum value achievable\n",
+    "samples": [
+      {
+        "input": "4 7\n1 1\n3 4\n4 5\n5 7\n",
+        "output": "9\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-071",
+    "title": "The Alien Invasion Segment Tree",
+    "tier": "Prime",
+    "topic": "Segment Tree",
+    "difficulty": "Very Hard",
+    "statement": "An alien tracking system monitors N radar readings. It supports two operations repeatedly in real-time:\nUPDATE i x → Update the reading at position i to x\nQUERY l r → Find the maximum reading in range [l, r]\nUse a Segment Tree to handle both operations in O(log n).",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ Q ≤ 10^5\n1 ≤ i, l, r ≤ N\n1 ≤ x ≤ 10^9\n",
+    "inputFormat": "First line  → Two integers N Q\nSecond line → N space-separated integers (initial readings)\nNext Q lines → \"UPDATE i x\" or \"QUERY l r\"\n",
+    "outputFormat": "For each QUERY, print the maximum value on a new line\n",
+    "samples": [
+      {
+        "input": "5 4\n1 3 5 7 9\nQUERY 1 3\nUPDATE 2 10\nQUERY 1 3\nQUERY 3 5\n",
+        "output": "5\n10\n9\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-072",
+    "title": "The Magical Fenwick Tree Range Sum",
+    "tier": "Prime",
+    "topic": "BIT/Fenwick Tree",
+    "difficulty": "Very Hard",
+    "statement": "A financial system tracks N accounts with initial balances. It processes:\nADD i x → Add x to account i\nSUM l r → Print total balance from account l to r\nUse a Binary Indexed Tree (Fenwick Tree) for O(log n) per operation.",
+    "constraints": "1 ≤ N ≤ 10^6\n1 ≤ Q ≤ 10^6\n",
+    "inputFormat": "First line  → Two integers N Q\nSecond line → N initial balances\nNext Q lines → \"ADD i x\" or \"SUM l r\"\n",
+    "outputFormat": "Answer for each SUM query on a new line\n",
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\nSUM 1 3\nADD 2 5\nSUM 1 3\n",
+        "output": "6\n11\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-073",
+    "title": "The Interstellar LRU Cache",
+    "tier": "Prime",
+    "topic": "HashMap + Doubly Linked List",
+    "difficulty": "Very Hard",
+    "statement": "A space station computer uses an LRU (Least Recently Used) cache of capacity C. It processes GET and PUT operations:\nGET key → Return value if exists, else return -1. Mark as recently used.\nPUT key value → Insert or update. If capacity exceeded, evict least recently used.\nImplement the LRU cache and simulate all operations.",
+    "constraints": "1 ≤ C ≤ 3000\n1 ≤ operations ≤ 2 × 10^4\n",
+    "inputFormat": "First line  → Two integers C Q\nNext Q lines → \"GET key\" or \"PUT key value\"\n",
+    "outputFormat": "For each GET, print the value or -1\n",
+    "samples": [
+      {
+        "input": "2 7\nPUT 1 1\nPUT 2 2\nGET 1\nPUT 3 3\nGET 2\nPUT 4 4\nGET 1\n",
+        "output": "1\n-1\n1\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-074",
+    "title": "The Maximum Flow Water Distribution",
+    "tier": "Prime",
+    "topic": "Graph/Max Flow",
+    "difficulty": "Very Hard",
+    "statement": "A city engineer is designing a water distribution network modelled as a directed graph with N nodes. Each edge has a maximum flow capacity. Find the maximum water flow from source (node 1) to sink (node N) using the Ford-Fulkerson algorithm.",
+    "constraints": "2 ≤ N ≤ 50\nDirected graph with capacities\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Three integers U V C (directed edge from U to V with capacity C)\n",
+    "outputFormat": "Single integer → Maximum flow from 1 to N\n",
+    "samples": [
+      {
+        "input": "6 9\n1 2 16\n1 3 13\n2 3 10\n2 4 12\n3 2 4\n3 5 14\n4 3 9\n4 6 20\n5 6 4\n",
+        "output": "23\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-075",
+    "title": "The String Hashing Anti-Plagiarism",
+    "tier": "Prime",
+    "topic": "Hashing/Rolling Hash",
+    "difficulty": "Hard",
+    "statement": "A university anti-plagiarism system detects if any substring of document A of length L exactly matches any substring of document B of length L. Use Rabin-Karp rolling hash for efficiency. Print the starting indices (0-based) in both documents where the first match is found, or \"No Match\".",
+    "constraints": "1 ≤ len(A), len(B) ≤ 10^5\n1 ≤ L ≤ min(len(A), len(B))\n",
+    "inputFormat": "First line  → String A\nSecond line → String B\nThird line  → Integer L\n",
+    "outputFormat": "\"Match at A[i] and B[j]\" or \"No Match\"\n",
+    "samples": [
+      {
+        "input": "abcxyz\nxyzabc\n3\n",
+        "output": "Match at A[0] and B[3]\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-076",
+    "title": "The Minimum Cost to Hire Workers",
+    "tier": "Prime",
+    "topic": "Greedy/Heap",
+    "difficulty": "Hard",
+    "statement": "A company wants to hire exactly K workers from a pool of N workers. Each worker has a quality and a wage expectation. The company must pay each worker at least their expected wage AND proportional to quality (all workers in the group are paid at the same wage-to-quality ratio). Find the minimum cost to hire exactly K workers (output as a float rounded to 5 decimal places).",
+    "constraints": "1 ≤ K ≤ N ≤ 10^4\n1 ≤ quality[i] ≤ 10^4\n1 ≤ wage[i] ≤ 10^4\n",
+    "inputFormat": "First line  → Two integers N K\nNext N lines → Two integers quality wage\n",
+    "outputFormat": "Minimum cost rounded to 5 decimal places\n",
+    "samples": [
+      {
+        "input": "3 2\n10 70\n20 50\n5 30\n",
+        "output": "105.00000\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-077",
+    "title": "The Burrows-Wheeler String Transform",
+    "tier": "Prime",
+    "topic": "String/Cyclic Rotation",
+    "difficulty": "Very Hard",
+    "statement": "The Burrows-Wheeler Transform (BWT) is used in data compression. Given a string S, generate all rotations, sort them lexicographically, and output the last column of the sorted rotation matrix. Also output the row index where the original string appears in the sorted order (0-indexed).",
+    "constraints": "1 ≤ len(S) ≤ 1000\nString contains lowercase letters only\n",
+    "inputFormat": "Single line → String S\n",
+    "outputFormat": "First line  → BWT string (last column)\nSecond line → Index of original string\n",
+    "samples": [
+      {
+        "input": "banana\n",
+        "output": "annb$aa\n(Standard BWT appends $ to mark end — candidates follow convention)"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-078",
+    "title": "The Minimum Edit Distance Engine",
+    "tier": "Prime",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement": "A spell-checker computes how many minimum operations (insert, delete, or replace one character) are needed to transform word A into word B. This is the Edit Distance (Levenshtein Distance). Given two words, compute it.",
+    "constraints": "0 ≤ len(A), len(B) ≤ 1000\n",
+    "inputFormat": "First line  → String A\nSecond line → String B\n",
+    "outputFormat": "Single integer → Minimum edit distance\n",
+    "samples": [
+      {
+        "input": "horse\nros\n",
+        "output": "3\n"
+      },
+      {
+        "input": "intention\nexecution\n",
+        "output": "5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-079",
+    "title": "The Tarjan’s SCC Finder",
+    "tier": "Prime",
+    "topic": "Graph/DFS/SCC",
+    "difficulty": "Very Hard",
+    "statement": "A telecommunications company has N servers connected by directed links. They want to identify Strongly Connected Components (SCCs) — groups of servers where every server can reach every other server in the group. Use Tarjan’s Algorithm and print each SCC.",
+    "constraints": "1 ≤ N ≤ 1000\nDirected graph\n",
+    "inputFormat": "First line  → Two integers N E\nNext E lines → Two integers U V (directed edge)\n",
+    "outputFormat": "Print each SCC on a separate line (nodes space-separated, in any order)\n",
+    "samples": [
+      {
+        "input": "5 5\n1 2\n2 3\n3 1\n3 4\n4 5\n",
+        "output": "1 2 3\n4\n5\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-080",
+    "title": "The Convex Hull Security Perimeter",
+    "tier": "Prime",
+    "topic": "Geometry/Convex Hull",
+    "difficulty": "Very Hard",
+    "statement": "A military base needs to erect a fence around all its watchtowers. Given N watchtower coordinates, find the minimum perimeter fence that encloses all towers — i.e., the Convex Hull of the points. Use Graham Scan or Jarvis March. Print the vertices of the convex hull in counter-clockwise order starting from the bottom-most point, and the perimeter length rounded to 2 decimal places.",
+    "constraints": "3 ≤ N ≤ 10^4\n0 ≤ x, y ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Two integers x y (coordinates)\n",
+    "outputFormat": "First line  → Convex hull vertices (x,y pairs) in CCW order\nSecond line → \"Perimeter: X.XX\"\n",
+    "samples": [
+      {
+        "input": "5\n0 0\n1 1\n2 2\n0 2\n2 0\n",
+        "output": "(0,0) (2,0) (2,2) (0,2)\nPerimeter: 8.00\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-081",
+    "title": "The Alien Number Theory (Big Modular Exponentiation)",
+    "tier": "Prime",
+    "topic": "Math/Number Theory",
+    "difficulty": "Hard",
+    "statement": "A cryptography algorithm requires computing (A^B) mod M where A and B can be extremely large. Brute force is too slow — use fast modular exponentiation (binary exponentiation) to compute it efficiently in O(log B) time.",
+    "constraints": "1 ≤ A ≤ 10^18\n1 ≤ B ≤ 10^18\n1 ≤ M ≤ 10^9\n",
+    "inputFormat": "Three integers on separate lines: A, B, M\n",
+    "outputFormat": "Single integer → (A^B) mod M\n",
+    "samples": [
+      {
+        "input": "2\n10\n1000\n",
+        "output": "24\n"
+      },
+      {
+        "input": "3\n200\n1000000007\n",
+        "output": "884337246\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-082",
+    "title": "The Longest Increasing Subsequence with Count",
+    "tier": "Prime",
+    "topic": "DP",
+    "difficulty": "Hard",
+    "statement": "A stock analyst is analyzing stock prices over N days. She wants to find both the length of the Longest Increasing Subsequence (LIS) and the number of such subsequences of that length. Print both values. Count modulo 10^9+7.",
+    "constraints": "1 ≤ N ≤ 2000\n1 ≤ price[i] ≤ 10^9\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "First line  → \"LIS Length: X\"\nSecond line → \"Count: Y\"\n",
+    "samples": [
+      {
+        "input": "6\n1 3 5 4 7 8\n",
+        "output": "LIS Length: 5\nCount: 2\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-083",
+    "title": "The Painter’s Partition Problem",
+    "tier": "Prime",
+    "topic": "Binary Search + Greedy",
+    "difficulty": "Hard",
+    "statement": "N boards need to be painted. There are K painters. Each painter can paint contiguous boards only. The time taken to paint a board = board length. All painters work simultaneously. Minimize the time taken by the slowest painter (i.e., minimize the maximum sum of any contiguous partition of N boards into K groups).",
+    "constraints": "1 ≤ K ≤ N ≤ 10^4\n1 ≤ board[i] ≤ 10^6\n",
+    "inputFormat": "First line  → Two integers N K\nSecond line → N space-separated integers (board lengths)\n",
+    "outputFormat": "Single integer → Minimum time (maximum partition sum minimized)\n",
+    "samples": [
+      {
+        "input": "4 2\n10 20 30 40\n",
+        "output": "60\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Optimal partition: [10,20,30] and [40] → max(60,40) = 60 ✅"
+  },
+  {
+    "id": "cm-084",
+    "title": "The Interval Scheduling Meeting Rooms",
+    "tier": "Prime",
+    "topic": "Greedy/Sorting",
+    "difficulty": "Hard",
+    "statement": "A conference centre manager receives N meeting requests. Each meeting has a start and end time. She wants to find the minimum number of meeting rooms required to accommodate all meetings (no two meetings in the same room can overlap).",
+    "constraints": "1 ≤ N ≤ 10^5\n0 ≤ start[i] < end[i] ≤ 10^9\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Two integers start end\n",
+    "outputFormat": "Single integer → Minimum rooms required\n",
+    "samples": [
+      {
+        "input": "4\n0 30\n5 10\n15 20\n5 25\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-085",
+    "title": "The Regular Expression Matcher",
+    "tier": "Prime",
+    "topic": "DP/String",
+    "difficulty": "Very Hard",
+    "statement": "Implement a regular expression matcher supporting:\n. → Matches any single character\n* → Matches zero or more of the preceding element\nThe match must cover the entire input string (not partial). Print \"Match\" or \"No Match\".",
+    "constraints": "0 ≤ len(s), len(p) ≤ 1000\ns contains lowercase letters\np contains lowercase letters, '.', '*'\n",
+    "inputFormat": "First line  → String s (text)\nSecond line → String p (pattern)\n",
+    "outputFormat": "\"Match\" or \"No Match\"\n",
+    "samples": [
+      {
+        "input": "aa\na*\n",
+        "output": "Match\n"
+      },
+      {
+        "input": "ab\n.*\n",
+        "output": "Match\n"
+      },
+      {
+        "input": "aab\nc*a*b\n",
+        "output": "Match\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-086",
+    "title": "The Minimum Window Substring",
+    "tier": "Prime",
+    "topic": "Sliding Window",
+    "difficulty": "Hard",
+    "statement": "A search engine’s highlight feature needs to find the minimum window substring of string S that contains all characters of string T (including duplicates). If no valid window exists, print \"\".",
+    "constraints": "1 ≤ len(S) ≤ 10^5\n1 ≤ len(T) ≤ 10^4\n",
+    "inputFormat": "First line  → String S\nSecond line → String T\n",
+    "outputFormat": "Minimum window substring, or \"\" if not possible\n",
+    "samples": [
+      {
+        "input": "ADOBECODEBANC\nABC\n",
+        "output": "BANC\n"
+      },
+      {
+        "input": "a\naa\n",
+        "output": ""
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-087",
+    "title": "The Number of Islands (Union-Find)",
+    "tier": "Prime",
+    "topic": "Union-Find/DFS",
+    "difficulty": "Hard",
+    "statement": "A geographer is analysing satellite images. A 2D grid contains 1 (land) and 0 (water). An island is a group of 1s connected horizontally or vertically. Count the total number of distinct islands. Use Union-Find (Disjoint Set Union) for maximum efficiency.",
+    "constraints": "1 ≤ N, M ≤ 300\ngrid[i][j] ∈ {0, 1}\n",
+    "inputFormat": "First line  → Two integers N M\nNext N lines → M space-separated integers (0 or 1)\n",
+    "outputFormat": "Single integer → Number of islands\n",
+    "samples": [
+      {
+        "input": "4 5\n1 1 1 1 0\n1 1 0 1 0\n1 1 0 0 0\n0 0 0 0 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "4 5\n1 1 0 0 0\n1 1 0 0 0\n0 0 1 0 0\n0 0 0 1 1\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-088",
+    "title": "The Traveling Salesman Problem (Small N)",
+    "tier": "Prime",
+    "topic": "DP/Bitmask",
+    "difficulty": "Very Hard",
+    "statement": "A delivery agent starts from city 0 and must visit all N cities exactly once, then return to city 0. Given the distance matrix, find the minimum total travel distance (TSP using Bitmask DP for N ≤ 20).",
+    "constraints": "2 ≤ N ≤ 15\n0 ≤ distance[i][j] ≤ 10^4\ndistance[i][i] = 0\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → N space-separated integers (distance matrix row i)\n",
+    "outputFormat": "Single integer → Minimum tour distance\n",
+    "samples": [
+      {
+        "input": "4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0\n",
+        "output": "80\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-089",
+    "title": "The Suffix Array Construction",
+    "tier": "Prime",
+    "topic": "String/Suffix Array",
+    "difficulty": "Very Hard",
+    "statement": "A bioinformatics tool indexes DNA sequences using a Suffix Array — an array of the starting indices of all suffixes of a string, sorted in lexicographic order. Given a DNA string S, construct and output its suffix array.",
+    "constraints": "1 ≤ len(S) ≤ 10^5\nString contains only A, C, G, T\n",
+    "inputFormat": "Single line → DNA string S\n",
+    "outputFormat": "Space-separated integers → Suffix array (starting indices 0-indexed)\n",
+    "samples": [
+      {
+        "input": "ACGT\n",
+        "output": "0 1 2 3\n"
+      },
+      {
+        "input": "banana\n",
+        "output": "5 3 1 0 4 2\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-090",
+    "title": "The Count of Inversions (Merge Sort)",
+    "tier": "Prime",
+    "topic": "Divide & Conquer",
+    "difficulty": "Hard",
+    "statement": "A stock market analyst counts inversions in a price array — a pair (i, j) where i < j but arr[i] > arr[j] represents a bad trend. Count the total number of inversions using modified Merge Sort in O(n log n).",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ arr[i] ≤ 10^9\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated integers\n",
+    "outputFormat": "Single integer → Number of inversions\n",
+    "samples": [
+      {
+        "input": "5\n2 4 1 3 5\n",
+        "output": "3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Inversions: (2,1), (4,1), (4,3) → 3 ✅"
+  },
+  {
+    "id": "cm-091",
+    "title": "The Skip List Implementation",
+    "tier": "Prime",
+    "topic": "Advanced Data Structure",
+    "difficulty": "Very Hard",
+    "statement": "A database system uses a Skip List for fast search, insert, and delete. Implement a Skip List and simulate Q operations:\nINSERT x → Insert value x\nDELETE x → Delete value x (if exists)\nSEARCH x → Print \"Found\" or \"Not Found\"\nPRINT → Print all elements in sorted order",
+    "constraints": "1 ≤ Q ≤ 10^4\n1 ≤ x ≤ 10^6\n",
+    "inputFormat": "First line  → Integer Q\nNext Q lines → Operation and value\n",
+    "outputFormat": "Output for SEARCH and PRINT operations\n",
+    "samples": [
+      {
+        "input": "6\nINSERT 5\nINSERT 3\nINSERT 7\nSEARCH 3\nDELETE 3\nPRINT\n",
+        "output": "Found\n5 7\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-092",
+    "title": "The Game Theory Nim Problem",
+    "tier": "Prime",
+    "topic": "Game Theory",
+    "difficulty": "Hard",
+    "statement": "Two players play Nim: there are N piles of stones. Players take turns. On each turn a player removes any positive number of stones from exactly one pile. The player who takes the last stone wins. Both players play optimally.\nGiven the pile sizes, determine who wins: “First Player Wins” or “Second Player Wins”.\nThe optimal strategy uses XOR: if XOR of all pile sizes ≠ 0, first player wins.",
+    "constraints": "1 ≤ N ≤ 100\n0 ≤ pile[i] ≤ 10^9\n",
+    "inputFormat": "First line  → Integer N\nSecond line → N space-separated pile sizes\n",
+    "outputFormat": "\"First Player Wins\" or \"Second Player Wins\"\n",
+    "samples": [
+      {
+        "input": "3\n3 4 5\n",
+        "output": "First Player Wins\n"
+      },
+      {
+        "input": "3\n1 2 3\n",
+        "output": "Second Player Wins\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "XOR(3,4,5) = 2 ≠ 0 → First wins. XOR(1,2,3) = 0 → Second wins."
+  },
+  {
+    "id": "cm-093",
+    "title": "The Shortest Superstring",
+    "tier": "Prime",
+    "topic": "DP/Greedy",
+    "difficulty": "Very Hard",
+    "statement": "A DNA sequencing lab receives N DNA fragments. They want to reconstruct the shortest possible DNA strand that contains all fragments as substrings. This is the Shortest Superstring Problem. For small N (≤ 12), use Bitmask DP. Return the minimum length of such a superstring.",
+    "constraints": "1 ≤ N ≤ 12\n1 ≤ len(each fragment) ≤ 50\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → DNA fragments\n",
+    "outputFormat": "Single integer → Minimum superstring length\n",
+    "samples": [
+      {
+        "input": "3\nabcd\ncdef\nefgh\n",
+        "output": "8\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Superstring: abcdefgh length 8 (cd overlaps, ef overlaps) ✅"
+  },
+  {
+    "id": "cm-094",
+    "title": "The Segment Overlap Merge",
+    "tier": "Prime",
+    "topic": "Sorting/Intervals",
+    "difficulty": "Hard",
+    "statement": "A video editing software has N timeline clips, each represented as an interval [start, end]. The software needs to merge all overlapping clips into the minimum number of non-overlapping intervals. Two intervals overlap if one starts before the other ends (or they touch at a boundary).",
+    "constraints": "1 ≤ N ≤ 10^4\n0 ≤ start ≤ end ≤ 10^4\n",
+    "inputFormat": "First line  → Integer N\nNext N lines → Two integers start end\n",
+    "outputFormat": "Merged intervals, one per line: \"start end\"\n",
+    "samples": [
+      {
+        "input": "5\n1 3\n2 6\n8 10\n15 18\n9 12\n",
+        "output": "1 6\n8 12\n15 18\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-095",
+    "title": "The K-th Smallest in Matrix",
+    "tier": "Prime",
+    "topic": "Binary Search/Heap",
+    "difficulty": "Hard",
+    "statement": "A satellite imaging system stores data in an N×N matrix where each row and column is sorted in ascending order. Given K, find the K-th smallest element in the matrix.",
+    "constraints": "1 ≤ N ≤ 300\n1 ≤ K ≤ N²\n-10^9 ≤ matrix[i][j] ≤ 10^9\n",
+    "inputFormat": "First line  → Two integers N K\nNext N lines → N space-separated integers per row\n",
+    "outputFormat": "Single integer → K-th smallest element\n",
+    "samples": [
+      {
+        "input": "3 8\n1 5 9\n10 11 13\n12 13 15\n",
+        "output": "13\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-096",
+    "title": "The 2-SAT Boolean Satisfiability",
+    "tier": "Prime",
+    "topic": "Graph/SCC",
+    "difficulty": "Very Hard",
+    "statement": "A circuit designer has N boolean variables and M clauses, each of the form (xi OR xj) or (xi OR ¬xj) or (¬xi OR ¬xj). This is the 2-SAT Problem. Determine if there exists a valid assignment of True/False to all variables that satisfies all clauses. If yes, print \"Satisfiable\" and a valid assignment; else \"Unsatisfiable\". Solve using SCC + Topological Sort.",
+    "constraints": "1 ≤ N ≤ 10^4\n1 ≤ M ≤ 10^5\n",
+    "inputFormat": "First line  → Two integers N M\nNext M lines → Two integers i j\n(positive = xi, negative = ¬xi)\n",
+    "outputFormat": "\"Satisfiable\" + assignment on next line, or \"Unsatisfiable\"\n",
+    "samples": [
+      {
+        "input": "2 3\n1 2\n-1 2\n1 -2\n",
+        "output": "Satisfiable\nx1=True x2=True\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-097",
+    "title": "The Heavy-Light Decomposition",
+    "tier": "Prime",
+    "topic": "Tree/HLD",
+    "difficulty": "Very Hard",
+    "statement": "A power grid is modelled as a tree of N nodes (power stations). Maintenance engineers make two types of queries repeatedly:\nUPDATE u v x → Add x to all nodes on the path from u to v\nQUERY u v → Find the maximum node value on the path from u to v\nUse Heavy-Light Decomposition + Segment Tree for O(log² n) per query.",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ Q ≤ 10^5\n1 ≤ initial_value ≤ 10^6\n",
+    "inputFormat": "First line  → Two integers N Q\nSecond line → N initial node values\nNext (N-1) lines → Edges of the tree\nNext Q lines → \"UPDATE u v x\" or \"QUERY u v\"\n",
+    "outputFormat": "Answer for each QUERY on a new line\n",
+    "samples": [
+      {
+        "input": "5 3\n1 2 3 4 5\n1 2\n1 3\n2 4\n2 5\nQUERY 4 5\nUPDATE 1 3 10\nQUERY 1 3\n",
+        "output": "5\n13\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-098",
+    "title": "The Persistent Segment Tree",
+    "tier": "Prime",
+    "topic": "Persistent DS",
+    "difficulty": "Very Hard",
+    "statement": "A version-controlled database needs to answer historical range minimum queries. The database has N initial values and supports:\nUPDATE v i x → Create version v from version (v-1) by updating index i to x\nQUERY v l r → In version v, find the minimum value in range [l, r]\nUse a Persistent Segment Tree to store all versions efficiently.",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ Q ≤ 10^4\n",
+    "inputFormat": "First line  → Two integers N Q\nSecond line → N initial values (version 0)\nNext Q lines → \"UPDATE i x\" or \"QUERY v l r\"\n",
+    "outputFormat": "Answer for each QUERY on a new line\n",
+    "samples": [
+      {
+        "input": "4 4\n1 3 5 7\nQUERY 0 1 4\nUPDATE 2 10\nQUERY 0 1 4\nQUERY 1 1 4\n",
+        "output": "1\n1\n3\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk"
+  },
+  {
+    "id": "cm-099",
+    "title": "The Polynomial Multiplication via FFT",
+    "tier": "Prime",
+    "topic": "FFT/Math",
+    "difficulty": "Very Hard",
+    "statement": "A signal processing system needs to multiply two large polynomials. Given polynomial A of degree N and polynomial B of degree M (both given as coefficient arrays), compute A × B using the Fast Fourier Transform (FFT) in O((N+M) log(N+M)). Print the coefficients of the resulting polynomial from degree 0 to degree N+M.",
+    "constraints": "1 ≤ N, M ≤ 10^5\n0 ≤ coefficient ≤ 100\n",
+    "inputFormat": "First line  → Integer N (degree of A)\nSecond line → (N+1) space-separated integers (coefficients of A, from degree 0)\nThird line  → Integer M (degree of B)\nFourth line → (M+1) space-separated integers (coefficients of B)\n",
+    "outputFormat": "(N+M+1) space-separated integers → Coefficients of A×B\n",
+    "samples": [
+      {
+        "input": "2\n1 2 1\n2\n1 1 1\n",
+        "output": "1 3 4 3 1\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "(1 + 2x + x²)(1 + x + x²) = 1 + 3x + 4x² + 3x³ + x⁴ ✅"
+  },
+  {
+    "id": "cm-100",
+    "title": "The Final Boss: Offline LCA + Difference Array on Tree",
+    "tier": "Prime",
+    "topic": "Tree/LCA/Euler Tour",
+    "difficulty": "Very Hard",
+    "statement": "A research institute models dependency relationships as a rooted tree (root = node 1) with N nodes. A professor issues Q queries, each of the form (u, v, x): add x to every node on the path from u to v. After all updates, print the final value of each node.\nUse:\nBinary Lifting for O(log n) LCA\nEuler Tour + Difference Array on Tree for path updates in O(N + Q log N)",
+    "constraints": "1 ≤ N ≤ 10^5\n1 ≤ Q ≤ 10^5\n1 ≤ x ≤ 10^4\n",
+    "inputFormat": "First line  → Two integers N Q\nNext (N-1) lines → Edges of the tree (undirected)\nNext Q lines → Three integers u v x\n",
+    "outputFormat": "N space-separated integers → Final value of each node (1 to N)\n",
+    "samples": [
+      {
+        "input": "5 2\n1 2\n1 3\n2 4\n2 5\n1 4 5\n3 5 3\n",
+        "output": "8 8 3 5 8\n"
+      }
+    ],
+    "sampleOnly": true,
+    "source": "campusmonk",
+    "explanation": "Path 1→4: nodes {1,2,4} += 5. Path 3→5: nodes {3,1,2,5} += 3. Final: node1=8, node2=8, node3=3, node4=5, node5=8 ✅"
+  }
+]

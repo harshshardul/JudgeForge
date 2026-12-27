@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a 100-question Campus Monk TCS NQT practice bank with public samples.
+
 ## 1.0.0 — 2026-12-26
 
 Initial release of JudgeForge for VS Code.

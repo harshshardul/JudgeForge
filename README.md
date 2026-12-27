@@ -16,6 +16,8 @@ Prepare for campus placements, coding rounds, and timed online assessments (OAs)
 
 **[Build Your Own Question Bank](problems/README.md)** — Share a practice pack with your club and add a separate file of grading cases for a mock OA.
 
+Download the [Campus Monk TCS NQT practice bank](question-banks/TCS-NQT-Campus-Monk-100.json) and select it with **JudgeForge: Load Problem Pack**. Skip the optional overlay to practise all 100 questions against their samples.
+
 ## 5-Minute Quick Setup
 
 Use VS Code 1.85.0 or later in the 1.x series. Setup time depends on which language tools you already have.
